@@ -1,30 +1,30 @@
-# Vim-конфиг
+# Vim config for Go
 
-Один файл [`.vimrc`](.vimrc) для обычного Vim (не Neovim), рассчитанный на разработку на Go. Внутри только плагины, их настройки и сочетания клавиш, своего кода нет.
+A single [`.vimrc`](.vimrc) for plain Vim (not Neovim), built for Go development. It contains only plugins, their settings and key bindings, with no custom code.
 
-Что умеет:
-- **Go:** переход к определению, документация, переименование, ошибки прямо в строке (через gopls);
-- **ввод кода:** автодополнение, автоскобки, мультикурсор;
-- **файлы и поиск:** дерево файлов, нечёткий поиск файлов и текста, поиск и замена по всему проекту;
-- **git:** изменения на полях, blame у строки, статус и коммиты, разрешение конфликтов;
-- **рабочее окружение:** встроенные терминалы, сессии, миникарта.
+What it gives you:
+- **Go:** go to definition, docs on hover, rename, errors shown inline (via gopls);
+- **writing code:** autocompletion, auto-closing brackets, multiple cursors;
+- **files and search:** file tree, fuzzy search for files and text, project-wide search and replace;
+- **git:** changes in the sign column, blame next to the line, status and commits, merge conflict resolution;
+- **workspace:** built-in terminals, sessions, minimap.
 
-## Содержание
+## Contents
 
-- [Установка на macOS](#установка-на-macos)
-- [Проверка, что всё работает](#проверка-что-всё-работает)
-- [Версии и обновление](#версии-и-обновление)
-- [Основы](#основы)
-- [Шпаргалка по клавишам](#шпаргалка-по-клавишам)
-- [Типовые сценарии](#типовые-сценарии)
-- [Если что-то не работает](#если-что-то-не-работает)
-- [Список плагинов](#список-плагинов)
+- [Installation on macOS](#installation-on-macos)
+- [Checking that everything works](#checking-that-everything-works)
+- [Versions and updates](#versions-and-updates)
+- [Basics](#basics)
+- [Key bindings cheat sheet](#key-bindings-cheat-sheet)
+- [Common workflows](#common-workflows)
+- [Troubleshooting](#troubleshooting)
+- [Plugins](#plugins)
 
-## Установка на macOS
+## Installation on macOS
 
-### 1. Homebrew и инструменты командной строки
+### 1. Homebrew and command line tools
 
-Если Homebrew ещё не установлен, поставь его по инструкции на https://brew.sh. Git нужен для установки плагинов и для git-функций:
+If Homebrew is not installed yet, follow the instructions at https://brew.sh. Git is needed to install plugins and for the git features:
 
 ```sh
 xcode-select --install
@@ -32,390 +32,390 @@ xcode-select --install
 
 ### 2. Vim
 
-Нужен Vim **9.1 или новее** с поддержкой `+terminal`, `+popupwin`, `+textprop`, `+vim9script` и `+clipboard`. Версия из Homebrew подходит:
+You need Vim **9.1 or newer** with `+terminal`, `+popupwin`, `+textprop`, `+vim9script` and `+clipboard`. The Homebrew build has all of them:
 
 ```sh
 brew install vim
 ```
 
-Проверь, что запускается именно он, а не системный `/usr/bin/vim`:
+Make sure this is the Vim that runs, not the system `/usr/bin/vim`:
 
 ```sh
-which vim          # должно быть /opt/homebrew/bin/vim
+which vim          # should be /opt/homebrew/bin/vim
 vim --version | head -2
 vim --version | grep -oE '[+-](terminal|popupwin|textprop|vim9script|clipboard)'
 ```
 
-Все пять пунктов должны быть с `+`. Если `which vim` показывает `/usr/bin/vim`, поставь `/opt/homebrew/bin` в начало `PATH` в `~/.zshrc`.
+All five features must have a `+`. If `which vim` prints `/usr/bin/vim`, put `/opt/homebrew/bin` at the front of `PATH` in `~/.zshrc`.
 
-### 3. Go и gopls
+### 3. Go and gopls
 
-Go ставится любым удобным способом: `brew install go`, goenv или установщик с https://go.dev. После этого поставь языковой сервер:
+Install Go any way you like: `brew install go`, goenv, or the installer from https://go.dev. Then install the language server:
 
 ```sh
 go install golang.org/x/tools/gopls@latest
-ls ~/go/bin/gopls  # конфиг ищет gopls именно здесь
+ls ~/go/bin/gopls  # the config looks for gopls exactly here
 ```
 
-Если у тебя другой `GOPATH` (проверить: `go env GOPATH`), поправь путь в `.vimrc`, в строке `path: '$HOME/go/bin/gopls'`.
+If your `GOPATH` is different (check with `go env GOPATH`), change the path in `.vimrc`, in the line `path: '$HOME/go/bin/gopls'`.
 
-### 4. Утилиты
+### 4. Command line tools
 
 ```sh
 brew install ripgrep code-minimap
 ```
 
-| Утилита | Для чего |
+| Tool | Used for |
 |---|---|
-| `ripgrep` (`rg`) | поиск текста по проекту: `<leader>fg`, `<leader>sw` |
-| `code-minimap` | миникарта: `<leader>mm` |
-| `bat` (по желанию: `brew install bat`) | подсветка синтаксиса в превью поиска файлов |
+| `ripgrep` (`rg`) | text search across the project: `<leader>fg`, `<leader>sw` |
+| `code-minimap` | minimap: `<leader>mm` |
+| `bat` (optional: `brew install bat`) | syntax highlighting in the file search preview |
 
-Сам `fzf` отдельно ставить не нужно: плагин скачает его в `~/.vim/plugged/fzf/bin` при установке.
+You don't need to install `fzf` itself: the plugin downloads it into `~/.vim/plugged/fzf/bin` during installation.
 
-### 5. Терминал
+### 5. Terminal
 
-Подойдёт любой терминал с поддержкой true color (24-битного цвета): iTerm2, kitty, WezTerm, Ghostty. Если цвета выглядят странно, см. раздел [«Если что-то не работает»](#если-что-то-не-работает).
+Any terminal with true color (24-bit color) support works: iTerm2, kitty, WezTerm, Ghostty. If colors look wrong, see [Troubleshooting](#troubleshooting).
 
-### 6. Конфиг и плагины
+### 6. Config and plugins
 
-Если у тебя уже есть `~/.vimrc`, сначала сохрани его:
+If you already have a `~/.vimrc`, back it up first:
 
 ```sh
 [ -f ~/.vimrc ] && mv ~/.vimrc ~/.vimrc.backup
 ```
 
-Дальше:
+Then:
 
 ```sh
 git clone git@github.com:vlds1/vim-for-go.git ~/vim-for-go
-ln -s ~/vim-for-go/.vimrc ~/.vimrc     # симлинк: обновления подтянутся через git pull
+ln -s ~/vim-for-go/.vimrc ~/.vimrc     # symlink, so updates arrive with git pull
 
-mkdir -p ~/.vim/swap                 # сюда Vim складывает swap-файлы
+mkdir -p ~/.vim/swap                   # Vim keeps swap files here
 
-# vim-plug закреплённой версии (коммит 4c4e56b)
+# vim-plug at the pinned version (commit 4c4e56b)
 curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
   https://raw.githubusercontent.com/junegunn/vim-plug/4c4e56b5f7384369927a075804b6a17de7644edd/plug.vim
 
 vim -es -u ~/.vimrc -i NONE -c 'PlugInstall --sync' -c 'qa'
 ```
 
-Последняя команда без интерфейса ставит все плагины в `~/.vim/plugged`. Это занимает около минуты. Большинство плагинов ставится ровно тех версий, с которыми конфиг проверен (подробнее в разделе [«Версии и обновление»](#версии-и-обновление)).
+The last command installs all plugins into `~/.vim/plugged` without opening the UI. It takes about a minute. Most plugins are installed at exactly the versions the config was tested with (see [Versions and updates](#versions-and-updates)).
 
-## Проверка, что всё работает
+## Checking that everything works
 
-1. Открой любой `.go`-файл в Go-проекте (там, где есть `go.mod`): `vim main.go`.
-2. Через пару секунд ошибки компиляции появятся текстом в конце строки, а слева от номера строки будет `E>`.
-3. Наведи курсор на функцию и нажми `gd`: откроется её определение. `Ctrl-t` вернёт обратно.
-4. `:LspShowAllServers` должен показать gopls в состоянии running.
-5. `:PlugStatus` должен показать все плагины в статусе OK.
-6. `Ctrl-p` должен открыть поиск файлов.
+1. Open any `.go` file inside a Go project (a directory with `go.mod`): `vim main.go`.
+2. After a couple of seconds, compile errors show up as text at the end of the line, with `E>` next to the line number.
+3. Put the cursor on a function name and press `gd`: its definition opens. `Ctrl-t` takes you back.
+4. `:LspShowAllServers` should show gopls as running.
+5. `:PlugStatus` should show every plugin as OK.
+6. `Ctrl-p` should open the file finder.
 
-## Версии и обновление
+## Versions and updates
 
-### Что закреплено
+### What is pinned
 
-Чтобы после установки всё работало так же, как при проверке конфига, версии разделены на две группы.
+So that a fresh install behaves exactly like the tested setup, versions are split into two groups.
 
-**Закреплено на конкретных коммитах** — всё, что не зависит от версии Go. Если такой плагин устареет, на работу с кодом это не повлияет:
-- vim-plug (коммит `4c4e56b` в команде установки выше);
-- дерево файлов, поиск, git-плагины, терминал, мультикурсор, сессии, миникарта, оформление, автоскобки и остальные плагины. Коммиты указаны прямо в `.vimrc`: `Plug '...', { 'commit': '...' }`;
-- fzf 0.75.0: бинарник скачивается под закреплённую версию плагина `junegunn/fzf`.
+**Pinned to specific commits**: everything that does not depend on the Go version. If one of these gets old, it does not affect working with code:
+- vim-plug (commit `4c4e56b` in the install command above);
+- the file tree, search, git plugins, terminal, multiple cursors, sessions, minimap, color scheme, auto-pairs and the rest. The commits are written right in `.vimrc`: `Plug '...', { 'commit': '...' }`;
+- fzf 0.75.0: the binary is downloaded to match the pinned `junegunn/fzf` plugin.
 
-**Не закреплено, обновляется до последней версии** — всё, что связано с Go и должно успевать за новыми версиями языка:
+**Not pinned, always the latest version**: everything tied to Go that has to keep up with new Go releases:
 - gopls (`@latest`);
-- `yegappan/lsp` (LSP-клиент) и `girishji/vimcomplete` (автодополнение). Они работают в паре с gopls, а vimcomplete напрямую зависит от `yegappan/lsp`, поэтому обновляются вместе.
+- `yegappan/lsp` (the LSP client) and `girishji/vimcomplete` (autocompletion). They work together with gopls, and vimcomplete depends directly on `yegappan/lsp`, so they are updated together.
 
-### Как обновлять
+### How to update
 
-| Что | Как |
+| What | How |
 |---|---|
 | gopls | `go install golang.org/x/tools/gopls@latest` |
-| LSP-клиент и автодополнение | `:PlugUpdate` в Vim; закреплённые плагины при этом остаются на своих коммитах |
-| Закреплённый плагин (осознанно) | поменяй или удали `'commit': '...'` у него в `.vimrc`, затем `:PlugUpdate` |
-| vim-plug | не обновляй через `:PlugUpgrade`, иначе он уйдёт с закреплённой версии; для обновления скачай `plug.vim` с нового коммита той же командой `curl` |
-| Удалить плагины, которых больше нет в `.vimrc` | `:PlugClean` |
+| LSP client and autocompletion | `:PlugUpdate` in Vim; pinned plugins stay on their commits |
+| A pinned plugin (on purpose) | change or remove its `'commit': '...'` in `.vimrc`, then run `:PlugUpdate` |
+| vim-plug | don't use `:PlugUpgrade`, it moves vim-plug off the pinned version; to update, download `plug.vim` from a newer commit with the same `curl` command |
+| Remove plugins that are no longer in `.vimrc` | `:PlugClean` |
 | Vim | `brew upgrade vim` |
-| Конфиг | `cd ~/vim-for-go && git pull`, затем `:PlugInstall` |
+| The config | `cd ~/vim-for-go && git pull`, then `:PlugInstall` |
 
-## Основы
+## Basics
 
-- **Leader — это пробел.** Запись `<leader>e` значит: нажми пробел, потом `e`. Local leader — `\`.
-- **Русская раскладка.** Команды normal-режима работают и в русской раскладке: `о` двигает вниз как `j`, `Ж` открывает командную строку как `:`. У основных `<leader>`-сочетаний есть русские дубли, например `<leader>у` = `<leader>e`. Дубли есть для дерева, поиска, буферов, git, мультикурсора и сброса подсветки поиска. Без дублей, только в английской раскладке, работают `<leader>rn`, поиск и замена (`<leader>sw`, `<leader>sp`, `<leader>S`), сессии (`<leader>ss`, `<leader>sl`, `<leader>sd`) и миникарта (`<leader>mo`, `<leader>mc`, `<leader>mm`).
-- **Стрелки в normal-режиме отключены,** двигайся через `hjkl`. **Мышь выключена.**
-- **Буфер обмена общий с macOS:** `y` копирует в системный буфер, `p` вставляет из него.
-- **Swap-файлы** лежат в `~/.vim/swap`, а не рядом с файлами проекта.
-- **Внизу** строка статуса: режим, ветка git, файл, позиция. **Сверху** строка открытых буферов с номерами.
-- **Справка:** `:help <что-то>` или `<leader>fh` для поиска по справке.
+- **Leader is Space.** `<leader>e` means: press Space, then `e`. The local leader is `\`.
+- **Russian keyboard layout.** Normal mode commands also work in the Russian layout: `о` moves down like `j`, `Ж` opens the command line like `:`. The main `<leader>` bindings have Russian duplicates, for example `<leader>у` = `<leader>e`. Duplicates exist for the file tree, search, buffers, git, multiple cursors and clearing search highlight. These work only in the English layout: `<leader>rn`, search and replace (`<leader>sw`, `<leader>sp`, `<leader>S`), sessions (`<leader>ss`, `<leader>sl`, `<leader>sd`) and the minimap (`<leader>mo`, `<leader>mc`, `<leader>mm`).
+- **Arrow keys are disabled in normal mode,** use `hjkl`. **The mouse is disabled.**
+- **The clipboard is shared with macOS:** `y` copies to the system clipboard, `p` pastes from it.
+- **Swap files** are kept in `~/.vim/swap`, not next to your project files.
+- **At the bottom** is the status line: mode, git branch, file, position. **At the top** is the list of open buffers with numbers.
+- **Help:** `:help <topic>`, or `<leader>fh` to search the help.
 
-В таблицах ниже `C-x` значит `Ctrl` + `x`, `<leader>` — пробел.
+In the tables below, `C-x` means `Ctrl` + `x` and `<leader>` is Space.
 
-## Шпаргалка по клавишам
+## Key bindings cheat sheet
 
-### Файлы и поиск
+### Files and search
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| `<leader>e` | открыть или закрыть дерево файлов (подробно в разделе [«Дерево файлов»](#дерево-файлов)) |
-| `C-p` | найти файл по имени |
-| `<leader>fg` | живой поиск текста по проекту: результаты обновляются по мере ввода |
-| `<leader>fb` | список открытых буферов |
-| `<leader>fh` | поиск по справке Vim |
+| `<leader>e` | open or close the file tree (details in [File tree](#file-tree)) |
+| `C-p` | find a file by name |
+| `<leader>fg` | live text search across the project: results update as you type |
+| `<leader>fb` | list of open buffers |
+| `<leader>fh` | search Vim help |
 
-Внутри окна поиска: просто печатай, чтобы фильтровать; `C-j` / `C-k` двигают по списку; `Enter` открывает; `C-v` открывает в вертикальном сплите, `C-x` в горизонтальном, `C-t` в новой вкладке; `Esc` закрывает.
+Inside the finder: type to filter; `C-j` / `C-k` move through the list; `Enter` opens; `C-v` opens in a vertical split, `C-x` in a horizontal split, `C-t` in a new tab; `Esc` closes.
 
-### Буферы (строка сверху)
+### Buffers (the bar at the top)
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| `<leader>l` / `<leader>h` | следующий / предыдущий буфер |
-| `<leader>1` … `<leader>9` | перейти к буферу с этим номером в строке сверху |
-| `<leader>x` | закрыть текущий буфер |
+| `<leader>l` / `<leader>h` | next / previous buffer |
+| `<leader>1` … `<leader>9` | go to the buffer with that number in the top bar |
+| `<leader>x` | close the current buffer |
 
-### Код на Go (LSP)
+### Go code (LSP)
 
-Эти клавиши работают в Go-файлах.
+These keys work in Go files.
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| `gd` | перейти к определению; `C-t` возвращает назад |
-| `K` | документация и тип под курсором |
-| `<leader>rn` | переименовать символ во всём проекте |
-| `L` | показать ошибку или предупреждение для текущей строки |
+| `gd` | go to definition; `C-t` goes back |
+| `K` | docs and type of the symbol under the cursor |
+| `<leader>rn` | rename the symbol across the project |
+| `L` | show the error or warning for the current line |
 
-Остальное доступно командами:
+Everything else is available as commands:
 
-| Команда | Действие |
+| Command | Action |
 |---|---|
-| `:LspShowReferences` | где используется символ (список, `Enter` переходит, `:lclose` закрывает) |
-| `:LspGotoImpl` | реализации интерфейса |
-| `:LspCodeAction` | быстрые исправления от gopls |
-| `:LspFormat` | отформатировать файл |
-| `:LspOrganizeImports` | упорядочить импорты |
-| `:LspDiag next` / `:LspDiag prev` | следующая / предыдущая ошибка |
-| `:LspDiag show` | все ошибки файла списком |
-| `:LspOutline` | структура файла: функции и типы |
-| `:LspServer restart` | перезапустить gopls |
+| `:LspShowReferences` | where the symbol is used (a list; `Enter` jumps, `:lclose` closes it) |
+| `:LspGotoImpl` | implementations of an interface |
+| `:LspCodeAction` | quick fixes from gopls |
+| `:LspFormat` | format the file |
+| `:LspOrganizeImports` | organize imports |
+| `:LspDiag next` / `:LspDiag prev` | next / previous error |
+| `:LspDiag show` | all errors in the file as a list |
+| `:LspOutline` | file outline: functions and types |
+| `:LspServer restart` | restart gopls |
 
-### Автодополнение
+### Autocompletion
 
-Меню подсказок появляется само во время ввода. Подсказки берутся из gopls, из слов текущего файла и из путей к файлам. Первый пункт уже выбран.
+The completion menu opens by itself as you type. Suggestions come from gopls, from words in the current file and from file paths. The first item is already selected.
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| `Enter` | принять выбранный пункт |
-| `Tab` / `Shift-Tab` | следующий / предыдущий пункт |
-| `C-a` | открыть меню вручную |
-| `C-e` | закрыть меню и вернуть набранный текст |
+| `Enter` | accept the selected item |
+| `Tab` / `Shift-Tab` | next / previous item |
+| `C-a` | open the menu manually |
+| `C-e` | close the menu and keep what you typed |
 
-Ещё автоматически работает следующее:
-- после `(` появляется подсказка с параметрами функции;
-- скобки и кавычки закрываются сами, а `Enter` между `{}` раскрывает блок;
-- в командной строке (`:`) и при поиске (`/`) тоже всплывают подсказки: `Tab` / `Shift-Tab` выбирают, `Enter` принимает.
+These also work automatically:
+- after `(` a hint with the function parameters appears;
+- brackets and quotes close themselves, and `Enter` between `{}` expands the block;
+- the command line (`:`) and search (`/`) show suggestions too: `Tab` / `Shift-Tab` select, `Enter` accepts.
 
-### Редактирование
+### Editing
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| `gcc` | закомментировать или раскомментировать строку |
-| `gc` + движение / `gc` в визуальном режиме | закомментировать диапазон |
-| `ysiw"` | обернуть слово в `"` (`ys` + объект + символ) |
-| `cs"'` | заменить обрамление `"` на `'` |
-| `ds"` | убрать обрамление `"` |
-| `S)` в визуальном режиме | обернуть выделение в `()` |
-| `.` | повторить последнее действие, работает и для команд выше |
-| `<leader><leader>w` / `b` / `j` / `k` | быстрый прыжок: на экране появятся буквы, нажми нужную |
-| `<leader><leader>s` + символ | прыжок к этому символу в любом месте экрана |
-| `C-d` / `C-u` | полстраницы вниз / вверх с курсором по центру |
-| `<leader><leader>h` | убрать подсветку поиска |
+| `gcc` | comment or uncomment the line |
+| `gc` + motion / `gc` in visual mode | comment a range |
+| `ysiw"` | wrap the word in `"` (`ys` + text object + character) |
+| `cs"'` | change the surrounding `"` to `'` |
+| `ds"` | remove the surrounding `"` |
+| `S)` in visual mode | wrap the selection in `()` |
+| `.` | repeat the last action, including the commands above |
+| `<leader><leader>w` / `b` / `j` / `k` | quick jump: letters appear on screen, press the one you want |
+| `<leader><leader>s` + character | jump to that character anywhere on screen |
+| `C-d` / `C-u` | half a page down / up, keeping the cursor centered |
+| `<leader><leader>h` | clear search highlight |
 
-Отступы определяются автоматически по файлу. По умолчанию — 4 пробела. Все вхождения слова под курсором подсвечиваются сами.
+Indentation is detected automatically from the file. The default is 4 spaces. All occurrences of the word under the cursor are highlighted automatically.
 
-### Мультикурсор
+### Multiple cursors
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| `C-j` / `C-k` | добавить курсор строкой ниже / выше |
-| `<leader>d` | выделить слово под курсором; дальше `n` добавляет следующее вхождение, `N` предыдущее |
-| `<leader>D` | пропустить текущее вхождение и перейти к следующему |
-| `<leader>a` | курсоры на все вхождения слова под курсором |
-| `<leader>m` в визуальном режиме | курсор на каждую выделенную строку |
-| `<leader>a` в визуальном режиме | курсоры на все вхождения выделенного текста |
-| `<leader>A` в визуальном режиме | курсоры на совпадения последнего поиска (`/` или `*`) внутри выделения |
+| `C-j` / `C-k` | add a cursor on the line below / above |
+| `<leader>d` | select the word under the cursor; then `n` adds the next occurrence, `N` the previous one |
+| `<leader>D` | skip the current occurrence and go to the next one |
+| `<leader>a` | put cursors on all occurrences of the word under the cursor |
+| `<leader>m` in visual mode | a cursor on every selected line |
+| `<leader>a` in visual mode | cursors on all occurrences of the selected text |
+| `<leader>A` in visual mode | cursors on matches of the last search (`/` or `*`) inside the selection |
 
-Когда курсоры поставлены, обычные команды работают для всех сразу: `i`, `a`, `c`, `x`, `dw` и т.д. Ещё в этом режиме:
-- `Q` убирает курсор под текущей позицией;
-- `Tab` переключает между режимом курсоров и режимом выделений;
-- `Esc` выходит из мультикурсора.
+Once the cursors are placed, regular commands apply to all of them at once: `i`, `a`, `c`, `x`, `dw` and so on. Also in this mode:
+- `Q` removes the cursor at the current position;
+- `Tab` switches between cursor mode and selection mode;
+- `Esc` leaves multiple-cursor mode.
 
-### Поиск и замена по проекту
+### Project-wide search and replace
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| `<leader>sw` | найти слово под курсором во всём проекте; в визуальном режиме — выделенный текст |
-| `<leader>sp` | найти слово под курсором в текущем файле |
-| `<leader>S` | показать или скрыть окно результатов |
-| `:CtrlSF текст` | найти любой текст |
+| `<leader>sw` | search the word under the cursor in the whole project; in visual mode, the selected text |
+| `<leader>sp` | search the word under the cursor in the current file |
+| `<leader>S` | show or hide the results window |
+| `:CtrlSF text` | search for any text |
 
-В окне результатов:
-- `Enter` или `o` открывает файл в месте совпадения, `p` показывает превью;
-- `C-j` / `C-k` переходят к следующему / предыдущему совпадению;
-- `M` переключает компактный и подробный вид, `q` закрывает окно.
+In the results window:
+- `Enter` or `o` opens the file at the match, `p` shows a preview;
+- `C-j` / `C-k` go to the next / previous match;
+- `M` switches between compact and full view, `q` closes the window.
 
-**Замена по всему проекту:** правь строки прямо в окне результатов. Например, `:%s/старое/новое/g` или мультикурсором. Потом сделай `:w` и подтверди `y` или `Enter`: изменения запишутся во все файлы.
+**Replacing across the project:** edit the lines right in the results window, for example with `:%s/old/new/g` or with multiple cursors. Then run `:w` and confirm with `y` or `Enter`: the changes are written to all files.
 
 ### Git
 
-| Клавиши / команда | Действие |
+| Keys / command | Action |
 |---|---|
-| значки слева от номеров строк | изменённые строки: `+` добавлена, `~` изменена, `_` удалена |
-| `<leader>ghp` | показать изменение (hunk) под курсором во всплывающем окне; оно пропадёт, когда сдвинешь курсор |
-| `<leader>ghu` | откатить изменение под курсором |
-| `:GitGutterNextHunk` / `:GitGutterPrevHunk` | следующее / предыдущее изменение |
-| `:GitGutterStageHunk` | добавить в индекс только это изменение |
-| серый текст в конце строки | кто и когда менял строку (blame), появляется через секунду; `:BlamerToggle` выключает |
+| signs left of the line numbers | changed lines: `+` added, `~` modified, `_` deleted |
+| `<leader>ghp` | preview the change (hunk) under the cursor in a popup; it disappears when you move the cursor |
+| `<leader>ghu` | revert the change under the cursor |
+| `:GitGutterNextHunk` / `:GitGutterPrevHunk` | next / previous change |
+| `:GitGutterStageHunk` | stage just this change |
+| gray text at the end of the line | who changed the line and when (blame), appears after a second; `:BlamerToggle` turns it off |
 | `<leader>gs` | git status (fugitive) |
 
-Внутри git status:
-- `-` добавляет файл в индекс или убирает из него;
-- `=` показывает diff прямо в списке;
-- `X` отменяет изменения в файле;
-- `cc` — коммит: откроется окно для сообщения, пишешь и сохраняешь через `:wq`; `ca` — amend;
-- `g?` показывает все клавиши, `gq` закрывает окно.
+Inside git status:
+- `-` stages or unstages the file;
+- `=` shows the diff inline;
+- `X` discards the changes in the file;
+- `cc` commits: a window for the message opens, write it and save with `:wq`; `ca` amends;
+- `g?` shows all keys, `gq` closes the window.
 
-Полезные команды: `:Git push`, `:Git pull`, `:Git blame`, `:Git log`, `:Gvdiffsplit` (diff файла в двух окнах).
+Useful commands: `:Git push`, `:Git pull`, `:Git blame`, `:Git log`, `:Gvdiffsplit` (file diff in two windows).
 
-**Конфликты слияния.** В файле с маркерами `<<<<<<<` работают клавиши:
-- `]x` / `[x` — следующий / предыдущий конфликт;
-- `co` — оставить свою версию (ours), `ct` — чужую (theirs);
-- `cb` — обе версии, `cB` — обе в обратном порядке;
-- `cn` — убрать обе.
+**Merge conflicts.** In a file with `<<<<<<<` markers:
+- `]x` / `[x` go to the next / previous conflict;
+- `co` keeps your version (ours), `ct` keeps theirs;
+- `cb` keeps both, `cB` keeps both in reverse order;
+- `cn` removes both.
 
-### Дерево файлов
+### File tree
 
-`<leader>e` открывает дерево слева и показывает в нём текущий файл. Повторное `<leader>e` или `q` закрывает дерево. Когда открываешь файл через `Enter`, `o`, `s` или `S`, дерево закрывается само. Закрытая папка помечена `>`, открытая — `v`.
+`<leader>e` opens the tree on the left and reveals the current file in it. Pressing `<leader>e` again or `q` closes the tree. When you open a file with `Enter`, `o`, `s` or `S`, the tree closes by itself. A closed folder is marked `>`, an open one `v`.
 
-| Клавиша | Действие |
+| Key | Action |
 |---|---|
-| `Enter` / `o` | открыть файл; для папки — раскрыть или свернуть |
-| `l` / `h` | раскрыть / свернуть |
-| `s` / `S` | открыть в вертикальном / горизонтальном сплите |
-| `t` | открыть в новой вкладке |
-| `w` | выбрать окно, в котором открыть |
-| `a` | создать файл; если путь заканчивается на `/`, создаётся папка |
-| `A` | создать папку |
-| `r` | переименовать или переместить: введи новый путь |
-| `c` | скопировать по новому пути |
-| `d` | удалить: спросит подтверждение, удаление безвозвратное |
-| `y` / `x` / `p` | скопировать / вырезать / вставить |
-| `-` | отметить файл для действий над несколькими сразу |
-| `H` | показать или скрыть скрытые файлы (по умолчанию показаны) |
-| `R` | обновить |
-| `.` | сделать папку под курсором корнем дерева; `Backspace` поднимается на уровень выше |
-| `P` | превью файла |
-| `ga` | меню всех действий |
-| `?` | справка по клавишам |
+| `Enter` / `o` | open the file; for a folder, expand or collapse it |
+| `l` / `h` | expand / collapse |
+| `s` / `S` | open in a vertical / horizontal split |
+| `t` | open in a new tab |
+| `w` | choose the window to open in |
+| `a` | create a file; a path ending in `/` creates a folder |
+| `A` | create a folder |
+| `r` | rename or move: type the new path |
+| `c` | copy to a new path |
+| `d` | delete: asks for confirmation, deletion is permanent |
+| `y` / `x` / `p` | copy / cut / paste |
+| `-` | mark a file to act on several files at once |
+| `H` | show or hide hidden files (shown by default) |
+| `R` | refresh |
+| `.` | make the folder under the cursor the tree root; `Backspace` goes one level up |
+| `P` | preview the file |
+| `ga` | menu of all actions |
+| `?` | key help |
 
-`vim .` в папке проекта открывает дерево на весь экран. Выбери файл, и он откроется вместо дерева.
+`vim .` in a project folder opens the tree full screen. Pick a file and it opens in place of the tree.
 
-### Терминал
+### Terminal
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| `C-\` | открыть или показать терминал №1 (снизу, на 70% высоты) |
-| `2 C-\`, `3 C-\`, … | отдельные терминалы №2, №3 и т.д. |
-| `C-\` внутри терминала | спрятать терминал; shell продолжает работать |
-| `C-n` внутри терминала | перейти в normal-режим, чтобы листать вывод и копировать; `i` возвращает к вводу |
-| `C-w .` внутри терминала | отправить `Ctrl-w` в shell (сам `Ctrl-w` Vim перехватывает для команд окон) |
-| `:FloatermKill` | закрыть текущий терминал совсем |
+| `C-\` | open or show terminal #1 (at the bottom, 70% of the height) |
+| `2 C-\`, `3 C-\`, … | separate terminals #2, #3 and so on |
+| `C-\` inside a terminal | hide the terminal; the shell keeps running |
+| `C-n` inside a terminal | switch to normal mode to scroll the output and copy; `i` goes back to typing |
+| `C-w .` inside a terminal | send `Ctrl-w` to the shell (Vim itself uses `Ctrl-w` for window commands) |
+| `:FloatermKill` | close the current terminal for good |
 
-При выходе из Vim (`:q`, `:qa`) фоновые терминалы закрываются автоматически.
+When you quit Vim (`:q`, `:qa`), background terminals are closed automatically.
 
-### Сессии
+### Sessions
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| `<leader>ss` | сохранить сессию: открытые файлы, окна, вкладки; введи имя и `Enter`, без имени сохранится сессия `default` |
-| `<leader>sl` | открыть сессию; `Tab` дополняет имена |
-| `<leader>sd` | удалить сессию |
+| `<leader>ss` | save a session: open files, windows, tabs; type a name and press `Enter`, without a name it is saved as `default` |
+| `<leader>sl` | open a session; `Tab` completes names |
+| `<leader>sd` | delete a session |
 
-Сессии лежат в `~/.vim/sessions`. Сами по себе они не сохраняются и не открываются, только этими командами.
+Sessions are stored in `~/.vim/sessions`. They are never saved or opened automatically, only with these commands.
 
-### Миникарта
+### Minimap
 
-`<leader>mo` открывает, `<leader>mc` закрывает, `<leader>mm` переключает. На миникарте видны git-изменения.
+`<leader>mo` opens it, `<leader>mc` closes it, `<leader>mm` toggles it. The minimap shows git changes.
 
-## Типовые сценарии
+## Common workflows
 
-**Начать работу над проектом**
+**Start working on a project**
 1. `cd ~/projects/my-service && vim .`
-2. Выбери файл в дереве или найди его по имени через `C-p`.
+2. Pick a file in the tree or find it by name with `C-p`.
 
-**Найти, где используется функция**
-1. Поставь курсор на её имя и выполни `:LspShowReferences`.
-2. `Enter` на строке списка перейдёт к месту использования, `:lclose` закроет список.
+**Find where a function is used**
+1. Put the cursor on its name and run `:LspShowReferences`.
+2. `Enter` on a line in the list jumps there, `:lclose` closes the list.
 
-**Переименовать функцию или переменную везде**
-1. Курсор на имя, затем `<leader>rn`.
-2. Введи новое имя и нажми `Enter`.
+**Rename a function or variable everywhere**
+1. Cursor on the name, then `<leader>rn`.
+2. Type the new name and press `Enter`.
 
-**Заменить текст во всём проекте**
-1. `:CtrlSF старый_текст` или `<leader>sw` на слове.
-2. В окне результатов: `:%s/старый_текст/новый_текст/g`.
-3. `:w`, затем `y`.
+**Replace text across the project**
+1. `:CtrlSF old_text`, or `<leader>sw` on a word.
+2. In the results window: `:%s/old_text/new_text/g`.
+3. `:w`, then `y`.
 
-**Закоммитить и запушить**
-1. `<leader>gs`, затем `-` на нужных файлах.
-2. `cc`, напиши сообщение, `:wq`.
+**Commit and push**
+1. `<leader>gs`, then `-` on the files you want.
+2. `cc`, write the message, `:wq`.
 3. `:Git push`.
 
-**Прогнать тесты**
-1. `C-\`, затем `go test ./...`.
-2. `C-\` прячет терминал. Следующее `C-\` вернёт его вместе с выводом.
+**Run the tests**
+1. `C-\`, then `go test ./...`.
+2. `C-\` hides the terminal. The next `C-\` brings it back with the output.
 
-**Разрешить конфликт после merge или rebase**
-1. Открой файл и найди конфликт через `]x`.
-2. Выбери версию: `co`, `ct` или `cb`.
-3. Сохрани файл и сделай `-` на нём в `<leader>gs`.
+**Resolve a conflict after a merge or rebase**
+1. Open the file and find the conflict with `]x`.
+2. Pick a version: `co`, `ct` or `cb`.
+3. Save the file and press `-` on it in `<leader>gs`.
 
-## Если что-то не работает
+## Troubleshooting
 
-| Проблема | Что сделать |
+| Problem | What to do |
 |---|---|
-| Vim не запускается после `brew upgrade` (ошибка `dyld: Symbol not found`) | `brew upgrade vim`; если не помогло, `brew reinstall vim` |
-| В Go-файле нет ошибок, подсказок и `gd` | проверь `ls ~/go/bin/gopls`; файл должен лежать внутри модуля с `go.mod`; `:LspShowAllServers`, `:LspServer restart`; ошибки сервера смотреть через `:LspServer debug errors` |
-| Ошибки про неизвестные команды или темы при запуске | плагины не установлены: `:PlugInstall`, затем перезапусти Vim |
-| Странные цвета | терминал не поддерживает true color: смени терминал или удали строку `set termguicolors` из `.vimrc` |
-| Не работают `Ctrl` + русская буква или `Option` + цифра | зависит от терминала; у всех таких сочетаний, кроме `Option-3`, есть латинские дубли (`C-p`, `C-j`, `C-k`, `C-d`, `C-u`, `C-\`) |
-| `:q` не выходит и ругается на несохранённые изменения | `:wqa` сохранит всё и выйдет, `:qa!` выйдет без сохранения |
-| При открытии файла предупреждение `ATTENTION` про swap-файл | файл уже открыт в другом Vim или прошлый Vim упал; `R` восстанавливает, `E` открывает как есть; swap-файлы лежат в `~/.vim/swap` |
-| Не работает поиск текста (`<leader>fg`, `<leader>sw`) | не установлен `ripgrep`: `brew install ripgrep` |
-| Не открывается миникарта | не установлен `code-minimap`: `brew install code-minimap` |
+| Vim doesn't start after `brew upgrade` (`dyld: Symbol not found` error) | `brew upgrade vim`; if that doesn't help, `brew reinstall vim` |
+| No errors, completion or `gd` in a Go file | check `ls ~/go/bin/gopls`; the file must be inside a module with `go.mod`; `:LspShowAllServers`, `:LspServer restart`; see server errors with `:LspServer debug errors` |
+| Errors about unknown commands or color scheme on startup | plugins are not installed: run `:PlugInstall` and restart Vim |
+| Colors look wrong | the terminal doesn't support true color: use another terminal or remove the `set termguicolors` line from `.vimrc` |
+| `Ctrl` + Russian letter or `Option` + digit don't work | depends on the terminal; every such binding except `Option-3` has a Latin duplicate (`C-p`, `C-j`, `C-k`, `C-d`, `C-u`, `C-\`) |
+| `:q` won't quit and complains about unsaved changes | `:wqa` saves everything and quits, `:qa!` quits without saving |
+| An `ATTENTION` warning about a swap file when opening a file | the file is already open in another Vim, or a previous Vim crashed; `R` recovers, `E` opens it as is; swap files are in `~/.vim/swap` |
+| Text search doesn't work (`<leader>fg`, `<leader>sw`) | `ripgrep` is not installed: `brew install ripgrep` |
+| The minimap doesn't open | `code-minimap` is not installed: `brew install code-minimap` |
 
-## Список плагинов
+## Plugins
 
-| Плагин | Зачем |
+| Plugin | Purpose |
 |---|---|
-| [vim-plug](https://github.com/junegunn/vim-plug) | менеджер плагинов |
-| [gruvbox](https://github.com/morhetz/gruvbox) | цветовая схема |
-| [yegappan/lsp](https://github.com/yegappan/lsp) | LSP-клиент (gopls) |
-| [vimcomplete](https://github.com/girishji/vimcomplete) | автодополнение |
-| [autosuggest.vim](https://github.com/girishji/autosuggest.vim) | подсказки в командной строке и при поиске |
-| [fzf](https://github.com/junegunn/fzf) + [fzf.vim](https://github.com/junegunn/fzf.vim) | поиск файлов, текста, буферов |
-| [fern.vim](https://github.com/lambdalisue/fern.vim) + [fern-git-status](https://github.com/lambdalisue/fern-git-status.vim) + [fern-hijack](https://github.com/lambdalisue/fern-hijack.vim) | дерево файлов |
-| [vim-airline](https://github.com/vim-airline/vim-airline) | строка статуса и строка буферов |
-| [vim-gitgutter](https://github.com/airblade/vim-gitgutter) | git-изменения на полях, превью и откат hunk |
-| [blamer.nvim](https://github.com/APZelos/blamer.nvim) | blame в конце строки (работает и в Vim) |
-| [conflict-marker.vim](https://github.com/rhysd/conflict-marker.vim) | разрешение конфликтов слияния |
-| [vim-fugitive](https://github.com/tpope/vim-fugitive) | git внутри Vim |
-| [vim-surround](https://github.com/tpope/vim-surround) + [vim-repeat](https://github.com/tpope/vim-repeat) | работа с обрамлением, повтор через `.` |
-| [auto-pairs](https://github.com/LunarWatcher/auto-pairs) | автозакрытие скобок и кавычек |
-| [vim-sleuth](https://github.com/tpope/vim-sleuth) | автоопределение отступов |
-| [vim-easymotion](https://github.com/easymotion/vim-easymotion) | быстрые прыжки по экрану |
-| [vim-illuminate](https://github.com/RRethy/vim-illuminate) | подсветка слова под курсором |
-| [vim-visual-multi](https://github.com/mg979/vim-visual-multi) | мультикурсор |
-| [ctrlsf.vim](https://github.com/dyng/ctrlsf.vim) | поиск и замена по проекту |
-| [vim-floaterm](https://github.com/voldikss/vim-floaterm) | встроенные терминалы |
-| [vim-session](https://github.com/xolox/vim-session) + [vim-misc](https://github.com/xolox/vim-misc) | сессии |
-| [minimap.vim](https://github.com/wfxr/minimap.vim) | миникарта |
-| `comment` (встроен в Vim 9.1) | комментирование через `gc` |
+| [vim-plug](https://github.com/junegunn/vim-plug) | plugin manager |
+| [gruvbox](https://github.com/morhetz/gruvbox) | color scheme |
+| [yegappan/lsp](https://github.com/yegappan/lsp) | LSP client (gopls) |
+| [vimcomplete](https://github.com/girishji/vimcomplete) | autocompletion |
+| [autosuggest.vim](https://github.com/girishji/autosuggest.vim) | suggestions in the command line and search |
+| [fzf](https://github.com/junegunn/fzf) + [fzf.vim](https://github.com/junegunn/fzf.vim) | finding files, text, buffers |
+| [fern.vim](https://github.com/lambdalisue/fern.vim) + [fern-git-status](https://github.com/lambdalisue/fern-git-status.vim) + [fern-hijack](https://github.com/lambdalisue/fern-hijack.vim) | file tree |
+| [vim-airline](https://github.com/vim-airline/vim-airline) | status line and buffer bar |
+| [vim-gitgutter](https://github.com/airblade/vim-gitgutter) | git changes in the sign column, hunk preview and revert |
+| [blamer.nvim](https://github.com/APZelos/blamer.nvim) | blame at the end of the line (works in Vim too) |
+| [conflict-marker.vim](https://github.com/rhysd/conflict-marker.vim) | merge conflict resolution |
+| [vim-fugitive](https://github.com/tpope/vim-fugitive) | git inside Vim |
+| [vim-surround](https://github.com/tpope/vim-surround) + [vim-repeat](https://github.com/tpope/vim-repeat) | editing surroundings, repeating with `.` |
+| [auto-pairs](https://github.com/LunarWatcher/auto-pairs) | auto-closing brackets and quotes |
+| [vim-sleuth](https://github.com/tpope/vim-sleuth) | automatic indentation detection |
+| [vim-easymotion](https://github.com/easymotion/vim-easymotion) | quick jumps on screen |
+| [vim-illuminate](https://github.com/RRethy/vim-illuminate) | highlighting the word under the cursor |
+| [vim-visual-multi](https://github.com/mg979/vim-visual-multi) | multiple cursors |
+| [ctrlsf.vim](https://github.com/dyng/ctrlsf.vim) | project-wide search and replace |
+| [vim-floaterm](https://github.com/voldikss/vim-floaterm) | built-in terminals |
+| [vim-session](https://github.com/xolox/vim-session) + [vim-misc](https://github.com/xolox/vim-misc) | sessions |
+| [minimap.vim](https://github.com/wfxr/minimap.vim) | minimap |
+| `comment` (built into Vim 9.1) | commenting with `gc` |
