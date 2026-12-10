@@ -2,7 +2,7 @@ let mapleader = " "
 let maplocalleader = "\\"
 
 call plug#begin('~/.vim/plugged')
-" LSP-клиент и автодополнение не закреплены: обновляются вместе с gopls
+" LSP client and completion are not pinned: they are updated together with gopls
 Plug 'yegappan/lsp'
 Plug 'girishji/vimcomplete'
 
@@ -36,7 +36,7 @@ packadd! comment
 
 set encoding=utf-8
 set langmap=ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯЖХЪ;ABCDEFGHIJKLMNOPQRSTUVWXYZ:{},фисвуапршолдьтщзйкыегмцчня;abcdefghijklmnopqrstuvwxyz
-" Без этого langmap применяется к результату маппингов и ломает их
+" Without this, langmap is applied to the output of mappings and breaks them
 set nolangremap
 set hidden autoread
 set incsearch hlsearch
@@ -100,7 +100,7 @@ augroup completion_setup
         \ lsp: #{enable: v:true, maxCount: 1000},
         \ })
 augroup END
-" Enter принимает пункт меню, иначе перенос строки с раскрытием скобок от auto-pairs
+" Enter accepts the menu item, otherwise inserts a newline with auto-pairs bracket expansion
 inoremap <expr> <CR> pumvisible() ? "\<Plug>(vimcomplete-skip)\<C-y>" : "\<C-g>u\<CR>\<Plug>AutoPairsReturn"
 imap <C-a> <Plug>(vimcomplete-do-complete)
 
@@ -207,13 +207,13 @@ nnoremap <Leader>sp :CtrlSF <C-R><C-W> %<CR>
 
 let g:floaterm_wintype = 'split'
 let g:floaterm_height = 0.7
-" N<C-\> переключает терминал номер N (без числа — первый), как в toggleterm
+" N<C-\> toggles terminal number N (the first one without a count), like toggleterm
 nnoremap <silent> <C-\> :<C-u>execute 'FloatermToggle term' . v:count1<CR>
 nnoremap <silent> <C-ё> :<C-u>execute 'FloatermToggle term' . v:count1<CR>
 tnoremap <silent> <C-\> <Cmd>FloatermToggle<CR>
 tnoremap <silent> <C-ё> <Cmd>FloatermToggle<CR>
 tnoremap <C-n> <C-\><C-n>
-" Без этого :q не выходит, пока в фоне живёт терминал (E947); так фоновые терминалы завершаются, как в nvim
+" Without this, :q refuses to quit while a background terminal is running (E947); this ends them on exit, like nvim
 augroup terminal_kill
   autocmd!
   autocmd TerminalOpen * call term_setkill(str2nr(expand('<abuf>')), 'hup')
