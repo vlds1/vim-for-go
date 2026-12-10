@@ -2,32 +2,34 @@ let mapleader = " "
 let maplocalleader = "\\"
 
 call plug#begin('~/.vim/plugged')
-Plug 'morhetz/gruvbox'
+" LSP-клиент и автодополнение не закреплены: обновляются вместе с gopls
 Plug 'yegappan/lsp'
 Plug 'girishji/vimcomplete'
-Plug 'girishji/autosuggest.vim'
-Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
-Plug 'junegunn/fzf.vim'
-Plug 'lambdalisue/fern.vim'
-Plug 'lambdalisue/fern-git-status.vim'
-Plug 'lambdalisue/fern-hijack.vim'
-Plug 'vim-airline/vim-airline'
-Plug 'airblade/vim-gitgutter'
-Plug 'APZelos/blamer.nvim'
-Plug 'rhysd/conflict-marker.vim'
-Plug 'tpope/vim-fugitive'
-Plug 'tpope/vim-surround'
-Plug 'tpope/vim-repeat'
-Plug 'LunarWatcher/auto-pairs'
-Plug 'tpope/vim-sleuth'
-Plug 'easymotion/vim-easymotion'
-Plug 'RRethy/vim-illuminate'
-Plug 'mg979/vim-visual-multi'
-Plug 'dyng/ctrlsf.vim'
-Plug 'voldikss/vim-floaterm'
-Plug 'xolox/vim-misc'
-Plug 'xolox/vim-session'
-Plug 'wfxr/minimap.vim'
+
+Plug 'morhetz/gruvbox', { 'commit': 'ef8864bb42bf244f0295d1c5a403b27e3d139695' }
+Plug 'girishji/autosuggest.vim', { 'commit': 'cef62ad9e29a0516aa3933e3c896c9f9c60bb70b' }
+Plug 'junegunn/fzf', { 'commit': '75bf7e10a37a1083bad048e520b61214652773a8', 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim', { 'commit': 'fe5f1fd45418c1a4d905f44a59357008058cc789' }
+Plug 'lambdalisue/fern.vim', { 'commit': 'eaf8395c355bbc1e09d273b59affc92ede28dadd' }
+Plug 'lambdalisue/fern-git-status.vim', { 'commit': '151336335d3b6975153dad77e60049ca7111da8e' }
+Plug 'lambdalisue/fern-hijack.vim', { 'commit': 'f65524899231b15528066744e714fb344abf0892' }
+Plug 'vim-airline/vim-airline', { 'commit': '059052c8ed4252e90398271c831a9aafd35a84c9' }
+Plug 'airblade/vim-gitgutter', { 'commit': '90b75207bd9b55d8ac4af15f72b4e935462014d0' }
+Plug 'APZelos/blamer.nvim', { 'commit': 'e0d43c11697300eb68f00d69df8b87deb0bf52dc' }
+Plug 'rhysd/conflict-marker.vim', { 'commit': '62742b2ffe7a433988759c67b5c5a22eff74a14b' }
+Plug 'tpope/vim-fugitive', { 'commit': '3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0' }
+Plug 'tpope/vim-surround', { 'commit': '3d188ed2113431cf8dac77be61b842acb64433d9' }
+Plug 'tpope/vim-repeat', { 'commit': '65846025c15494983dafe5e3b46c8f88ab2e9635' }
+Plug 'LunarWatcher/auto-pairs', { 'commit': '94d0577fea5c0b3dc71dbd2df7667dcffb830b3b' }
+Plug 'tpope/vim-sleuth', { 'commit': 'be69bff86754b1aa5adcbb527d7fcd1635a84080' }
+Plug 'easymotion/vim-easymotion', { 'commit': 'b3cfab2a6302b3b39f53d9fd2cd997e1127d7878' }
+Plug 'RRethy/vim-illuminate', { 'commit': '1cc33d347c574c3bd21a4852fc9ffed677c1c58c' }
+Plug 'mg979/vim-visual-multi', { 'commit': 'a6975e7c1ee157615bbc80fc25e4392f71c344d4' }
+Plug 'dyng/ctrlsf.vim', { 'commit': '39db9af4d26a91a8a6261c66ffb624f8b3d29114' }
+Plug 'voldikss/vim-floaterm', { 'commit': 'a5eceb4b74284853c9ca6845e83cd81b7c441d06' }
+Plug 'xolox/vim-misc', { 'commit': '3e6b8fb6f03f13434543ce1f5d24f6a5d3f34f0b' }
+Plug 'xolox/vim-session', { 'commit': '9e9a6088f0554f6940c19889d0b2a8f39d13f2bb' }
+Plug 'wfxr/minimap.vim', { 'commit': '28c530f8e0929b73ef27c86f705ff8bcfcec97d8' }
 call plug#end()
 
 packadd! comment
@@ -103,6 +105,9 @@ inoremap <expr> <CR> pumvisible() ? "\<Plug>(vimcomplete-skip)\<C-y>" : "\<C-g>u
 imap <C-a> <Plug>(vimcomplete-do-complete)
 
 let g:fern#default_hidden = 1
+let g:fern#renderer#default#leaf_symbol = '  '
+let g:fern#renderer#default#collapsed_symbol = '> '
+let g:fern#renderer#default#expanded_symbol = 'v '
 augroup fern_maps
   autocmd!
   autocmd FileType fern {
