@@ -88,8 +88,8 @@ brew install ripgrep code-minimap
 Дальше:
 
 ```sh
-git clone git@github.com:vlds1/dotfiles.git ~/dotfiles
-ln -s ~/dotfiles/.vimrc ~/.vimrc     # симлинк: обновления подтянутся через git pull
+git clone git@github.com:vlds1/vim-for-go.git ~/vim-for-go
+ln -s ~/vim-for-go/.vimrc ~/.vimrc     # симлинк: обновления подтянутся через git pull
 
 mkdir -p ~/.vim/swap                 # сюда Vim складывает swap-файлы
 
@@ -119,7 +119,7 @@ vim -es -u ~/.vimrc -i NONE -c 'PlugInstall --sync' -c 'qa'
 | Удалить плагины, которых больше нет в `.vimrc` | `:PlugClean` |
 | gopls | `go install golang.org/x/tools/gopls@latest` |
 | Vim | `brew upgrade vim` |
-| Конфиг | `cd ~/dotfiles && git pull` |
+| Конфиг | `cd ~/vim-for-go && git pull` |
 
 ## Основы
 
