@@ -13,8 +13,9 @@ xcode-select -p >/dev/null 2>&1 || xcode-select --install
 # Vim and the tools the config uses
 brew install vim ripgrep code-minimap
 
-# Go language server
+# Go language server and import fixer
 go install golang.org/x/tools/gopls@latest
+go install golang.org/x/tools/cmd/goimports@latest
 
 # Back up an existing ~/.vimrc
 [ -f ~/.vimrc ] && mv ~/.vimrc ~/.vimrc.backup
@@ -32,15 +33,16 @@ mkdir -p ~/.vim/swap
 curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/4c4e56b5f7384369927a075804b6a17de7644edd/plug.vim
 
 # Install the plugins
-vim -es -u ~/.vimrc -i NONE -c 'PlugInstall --sync' -c 'qa'
+vim -es -N -u ~/.vimrc -i NONE -c 'PlugInstall --sync' -c 'qa'
 ```
 
 The first line lets zsh accept the comments when the block is pasted.
 
 Requirements:
 - Vim 9.1+; `which vim` must print `/opt/homebrew/bin/vim`, not `/usr/bin/vim`;
-- gopls in `~/go/bin/gopls`; if your `GOPATH` is different, change `path: '$HOME/go/bin/gopls'` in `.vimrc`;
-- a terminal with true color support (iTerm2, kitty, WezTerm, Ghostty, Alacritty).
+- gopls in `~/go/bin/gopls` and goimports in `~/go/bin/goimports`; if your `GOPATH` is different, change both paths in `.vimrc`;
+- a terminal with true color support (macOS Terminal 2.15+, iTerm2, kitty, WezTerm, Ghostty, Alacritty);
+- for the `Option` keys in macOS Terminal: Settings → Profiles → Keyboard → "Use Option as Meta key".
 
 Check: open a `.go` file in a module with `go.mod`; errors appear at the end of lines, `gd` jumps to the definition.
 
@@ -60,7 +62,7 @@ Don't run `:PlugUpgrade`: it moves vim-plug off the pinned version.
 ## Basics
 
 - Leader is Space, local leader is `\`. `C-x` below means `Ctrl` + `x`.
-- Normal mode commands work in the Russian layout. Most `<leader>` bindings have Russian duplicates (`<leader>у` = `<leader>e`), except `<leader>rn`, search and replace, sessions and the minimap.
+- Normal mode commands work in the Russian layout. Most `<leader>` bindings have Russian duplicates (`<leader>у` = `<leader>e`), except `<leader>rn`, search and replace and the minimap. `Option` keys work only in the English layout.
 - Arrow keys in normal mode and the mouse are disabled.
 - `y` / `p` use the macOS clipboard.
 
@@ -86,10 +88,10 @@ In the finder: `C-j` / `C-k` move, `Enter` opens, `C-v` / `C-x` / `C-t` open in 
 | `<leader>l` / `<leader>h` | next / previous buffer |
 | `<leader>1` … `<leader>9` | buffer by its number in the top bar |
 | `<leader>x` | close the buffer |
-| `<leader>H` / `J` / `K` / `L` | window left / below / above / right |
+| `<leader>H` / `J` / `K` / `L`, `Option+h` / `j` / `k` / `l` | window left / below / above / right |
 | `C-w p` | previous window |
 
-Window keys use an uppercase letter. In the terminal press `C-n` first.
+Window keys use an uppercase letter. In the terminal press `C-n` first; there `Option+h` / `Option+l` switch terminal tabs.
 
 ### Go (LSP)
 
@@ -99,13 +101,15 @@ Window keys use an uppercase letter. In the terminal press `C-n` first.
 | `K` | docs and type |
 | `<leader>rn` | rename |
 | `L` | diagnostic for the line |
-| `:LspShowReferences` | references |
-| `:LspGotoImpl` | interface implementations |
-| `:LspCodeAction` | quick fixes |
-| `:LspFormat` / `:LspOrganizeImports` | format / organize imports |
-| `:LspDiag next` / `prev` / `show` | next / previous / all diagnostics |
+| `gr` | references |
+| `gi` | interface implementations |
+| `<leader>ca` | quick fixes |
+| `]d` / `[d` | next / previous diagnostic |
+| `:LspDiag show` | all diagnostics |
 | `:LspOutline` | file outline |
 | `:LspServer restart` | restart gopls |
+
+Saving a `.go` file runs goimports: it formats the code and adds or removes imports. With a syntax error the file is saved as is.
 
 ### Completion
 
@@ -207,19 +211,25 @@ Git badges (`git status -s` format: left is staged, right is unstaged):
 
 | Keys | Action |
 |---|---|
-| `C-\` | toggle terminal 1; inside a terminal, hide it |
-| `2 C-\`, `3 C-\` … | terminal 2, 3 … |
-| `C-n` | normal mode in the terminal, `i` back to typing |
-| `C-w .` | send `Ctrl-w` to the shell |
-| `:FloatermKill` | kill the terminal |
-
-Quitting Vim closes background terminals.
-
-### Sessions and minimap
+Terminals open in tabs, listed in the terminal's status line ([vim-terminal-tabs](https://github.com/vlds1/vim-terminal-tabs)).
 
 | Keys | Action |
 |---|---|
-| `<leader>ss` / `sl` / `sd` | save / load / delete a session |
+| `C-\` | show the last terminal (the first press opens one); inside a terminal, hide it |
+| `2 C-\`, `3 C-\` … | terminal 2, 3 … |
+| `<leader>tn`, in the terminal `Option+n` | new tab |
+| `<leader>tx`, in the terminal `Option+x` | close the tab |
+| `<leader>tl` / `<leader>th`, in the terminal `Option+l` / `Option+h` | next / previous tab |
+| `<leader>tr`, in the terminal `Option+r` | rename the tab |
+| `C-n` | normal mode in the terminal, `i` back to typing |
+| `C-w .` | send `Ctrl-w` to the shell |
+
+Quitting Vim closes background terminals.
+
+### Minimap
+
+| Keys | Action |
+|---|---|
 | `<leader>mo` / `mc` / `mm` | open / close / toggle the minimap |
 
 ## Troubleshooting
@@ -230,6 +240,8 @@ Quitting Vim closes background terminals.
 | No diagnostics, completion or `gd` | check `~/go/bin/gopls`, `go.mod`, `:LspShowAllServers`, `:LspServer restart` |
 | Unknown command or color scheme errors | `:PlugInstall`, restart Vim |
 | Wrong colors | use a true color terminal or remove `set termguicolors` |
+| `Option` + letter types `å`, `∑` … | enable "Use Option as Meta key" (see Installation), switch to the English layout |
+| Saving doesn't format Go | `go install golang.org/x/tools/cmd/goimports@latest` |
 | `Ctrl` + Russian letter doesn't work | use the Latin key (`C-p`, `C-j`, `C-k`, `C-d`, `C-u`, `C-\`) |
 | Text search doesn't work | `brew install ripgrep` |
 | Minimap doesn't open | `brew install code-minimap` |
@@ -256,6 +268,7 @@ Quitting Vim closes background terminals.
 [vim-illuminate](https://github.com/RRethy/vim-illuminate),
 [vim-visual-multi](https://github.com/mg979/vim-visual-multi),
 [ctrlsf.vim](https://github.com/dyng/ctrlsf.vim),
-[vim-floaterm](https://github.com/voldikss/vim-floaterm),
-[vim-session](https://github.com/xolox/vim-session) + [vim-misc](https://github.com/xolox/vim-misc),
+[vim-floaterm](https://github.com/voldikss/vim-floaterm) + [vim-terminal-tabs](https://github.com/vlds1/vim-terminal-tabs),
+[neoformat](https://github.com/sbdchd/neoformat),
+[vim-bbye](https://github.com/moll/vim-bbye),
 [minimap.vim](https://github.com/wfxr/minimap.vim).

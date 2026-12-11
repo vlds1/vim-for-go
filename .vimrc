@@ -27,9 +27,10 @@ Plug 'RRethy/vim-illuminate', { 'commit': '1cc33d347c574c3bd21a4852fc9ffed677c1c
 Plug 'mg979/vim-visual-multi', { 'commit': 'a6975e7c1ee157615bbc80fc25e4392f71c344d4' }
 Plug 'dyng/ctrlsf.vim', { 'commit': '39db9af4d26a91a8a6261c66ffb624f8b3d29114' }
 Plug 'voldikss/vim-floaterm', { 'commit': 'a5eceb4b74284853c9ca6845e83cd81b7c441d06' }
-Plug 'xolox/vim-misc', { 'commit': '3e6b8fb6f03f13434543ce1f5d24f6a5d3f34f0b' }
-Plug 'xolox/vim-session', { 'commit': '9e9a6088f0554f6940c19889d0b2a8f39d13f2bb' }
 Plug 'wfxr/minimap.vim', { 'commit': '28c530f8e0929b73ef27c86f705ff8bcfcec97d8' }
+Plug 'moll/vim-bbye', { 'commit': '25ef93ac5a87526111f43e5110675032dbcacf56' }
+Plug 'sbdchd/neoformat', { 'commit': '9d95e5ca3ab263363758d5b1d7a174a30556ab2d' }
+Plug 'vlds1/vim-terminal-tabs', { 'commit': 'fe9c86c4420bb8c13ca484fbe03fff95cad361ce' }
 call plug#end()
 
 packadd! comment
@@ -86,6 +87,21 @@ augroup lsp_setup
   autocmd User LspAttached nnoremap <buffer><silent> K <Cmd>LspHover<CR>
   autocmd User LspAttached nnoremap <buffer><silent> <Leader>rn <Cmd>LspRename<CR>
   autocmd User LspAttached nnoremap <buffer><silent> L <Cmd>LspDiag current<CR>
+  autocmd User LspAttached nnoremap <buffer><silent> gr <Cmd>LspShowReferences<CR>
+  autocmd User LspAttached nnoremap <buffer><silent> gi <Cmd>LspGotoImpl<CR>
+  autocmd User LspAttached nnoremap <buffer><silent> <Leader>ca <Cmd>LspCodeAction<CR>
+  autocmd User LspAttached nnoremap <buffer><silent> [d <Cmd>LspDiag prevWrap<CR>
+  autocmd User LspAttached nnoremap <buffer><silent> ]d <Cmd>LspDiag nextWrap<CR>
+augroup END
+
+" goimports formats (gofmt) and fixes imports in one pass, only for Go files;
+" on a syntax error neoformat leaves the buffer untouched
+let g:neoformat_enabled_go = ['goimports']
+let g:neoformat_go_goimports = #{exe: expand('~/go/bin/goimports'), stdin: 1}
+let g:neoformat_only_msg_on_error = 1
+augroup format_on_save
+  autocmd!
+  autocmd BufWritePre *.go Neoformat
 augroup END
 
 let g:vimcomplete_tab_enable = 1
@@ -112,6 +128,12 @@ highlight FernBranchText guifg=#83a598 ctermfg=109 gui=bold cterm=bold
 highlight link FernBranchSymbol FernBranchText
 highlight link FernRootText FernBranchText
 let g:fern#disable_drawer_hover_popup = 1
+" The file tree is a bit darker than the code, the same as the terminal; no line numbers, no ~
+highlight link FernWindow Terminal
+augroup fern_window
+  autocmd!
+  autocmd FileType fern setlocal nonumber norelativenumber winhighlight=Normal:FernWindow,SignColumn:FernWindow | let &l:fillchars = 'eob: '
+augroup END
 augroup fern_maps
   autocmd!
   autocmd FileType fern {
@@ -147,23 +169,35 @@ nnoremap <silent> <Leader>х :FernDo 5wincmd <lt> -drawer -stay<CR>
 nnoremap <silent> <Leader>gs :Git<CR>
 nnoremap <silent> <Leader>пы :Git<CR>
 
-nnoremap <silent> <C-p> :Files<CR>
-nnoremap <silent> <C-з> :Files<CR>
-nnoremap <silent> <Leader>fg :RG<CR>
-nnoremap <silent> <Leader>ап :RG<CR>
-nnoremap <silent> <Leader>fb :Buffers<CR>
-nnoremap <silent> <Leader>аи :Buffers<CR>
+" Buffer and file commands always act on a code window: from the terminal or the file tree, jump to one first
+function! s:FocusCodeWindow() abort
+  let IsCode = {w -> getbufvar(winbufnr(w), '&buftype') ==# '' && getbufvar(winbufnr(w), '&filetype') !=# 'fern'}
+  if IsCode(winnr())
+    return
+  endif
+  let target = IsCode(winnr('#')) ? winnr('#') : get(filter(range(1, winnr('$')), {_, w -> IsCode(w)}), 0, 0)
+  if target > 0
+    execute target . 'wincmd w'
+  endif
+endfunction
+
+nnoremap <silent> <C-p> <Cmd>call <SID>FocusCodeWindow()<CR>:Files<CR>
+nnoremap <silent> <C-з> <Cmd>call <SID>FocusCodeWindow()<CR>:Files<CR>
+nnoremap <silent> <Leader>fg <Cmd>call <SID>FocusCodeWindow()<CR>:RG<CR>
+nnoremap <silent> <Leader>ап <Cmd>call <SID>FocusCodeWindow()<CR>:RG<CR>
+nnoremap <silent> <Leader>fb <Cmd>call <SID>FocusCodeWindow()<CR>:Buffers<CR>
+nnoremap <silent> <Leader>аи <Cmd>call <SID>FocusCodeWindow()<CR>:Buffers<CR>
 nnoremap <silent> <Leader>fh :Helptags<CR>
 nnoremap <silent> <Leader>ар :Helptags<CR>
 
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#buffer_idx_mode = 1
-nnoremap <silent> <Leader>l :bnext<CR>
-nnoremap <silent> <Leader>д :bnext<CR>
-nnoremap <silent> <Leader>h :bprevious<CR>
-nnoremap <silent> <Leader>р :bprevious<CR>
-nnoremap <silent> <Leader>x :bd<CR>
-nnoremap <silent> <Leader>ч :bd<CR>
+nnoremap <silent> <Leader>l <Cmd>call <SID>FocusCodeWindow()<CR>:bnext<CR>
+nnoremap <silent> <Leader>д <Cmd>call <SID>FocusCodeWindow()<CR>:bnext<CR>
+nnoremap <silent> <Leader>h <Cmd>call <SID>FocusCodeWindow()<CR>:bprevious<CR>
+nnoremap <silent> <Leader>р <Cmd>call <SID>FocusCodeWindow()<CR>:bprevious<CR>
+nnoremap <silent> <Leader>x <Cmd>call <SID>FocusCodeWindow()<CR>:Bdelete<CR>
+nnoremap <silent> <Leader>ч <Cmd>call <SID>FocusCodeWindow()<CR>:Bdelete<CR>
 nnoremap <Leader>H <C-w>h
 nnoremap <Leader>J <C-w>j
 nnoremap <Leader>K <C-w>k
@@ -172,15 +206,20 @@ nnoremap <Leader>Р <C-w>h
 nnoremap <Leader>О <C-w>j
 nnoremap <Leader>Л <C-w>k
 nnoremap <Leader>Д <C-w>l
-nmap <Leader>1 <Plug>AirlineSelectTab1
-nmap <Leader>2 <Plug>AirlineSelectTab2
-nmap <Leader>3 <Plug>AirlineSelectTab3
-nmap <Leader>4 <Plug>AirlineSelectTab4
-nmap <Leader>5 <Plug>AirlineSelectTab5
-nmap <Leader>6 <Plug>AirlineSelectTab6
-nmap <Leader>7 <Plug>AirlineSelectTab7
-nmap <Leader>8 <Plug>AirlineSelectTab8
-nmap <Leader>9 <Plug>AirlineSelectTab9
+" Option+h/j/k/l move between windows too; inside a terminal Option+h/l switch its tabs instead
+nnoremap <M-h> <C-w>h
+nnoremap <M-j> <C-w>j
+nnoremap <M-k> <C-w>k
+nnoremap <M-l> <C-w>l
+nmap <Leader>1 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab1
+nmap <Leader>2 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab2
+nmap <Leader>3 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab3
+nmap <Leader>4 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab4
+nmap <Leader>5 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab5
+nmap <Leader>6 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab6
+nmap <Leader>7 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab7
+nmap <Leader>8 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab8
+nmap <Leader>9 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab9
 
 let g:gitgutter_map_keys = 0
 let g:gitgutter_preview_win_floating = 1
@@ -222,13 +261,8 @@ xmap <Leader>sw <Plug>CtrlSFVwordExec
 nnoremap <Leader>sp :CtrlSF <C-R><C-W> %<CR>
 
 let g:floaterm_wintype = 'split'
-let g:floaterm_height = 0.7
+let g:floaterm_height = 0.8
 highlight Terminal guifg=#ebdbb2 guibg=#1d2021 ctermfg=223 ctermbg=234
-" N<C-\> toggles terminal number N (the first one without a count), like toggleterm
-nnoremap <silent> <C-\> :<C-u>execute 'FloatermToggle term' . v:count1<CR>
-nnoremap <silent> <C-ё> :<C-u>execute 'FloatermToggle term' . v:count1<CR>
-tnoremap <silent> <C-\> <Cmd>FloatermToggle<CR>
-tnoremap <silent> <C-ё> <Cmd>FloatermToggle<CR>
 tnoremap <C-n> <C-\><C-n>
 " Without this, :q refuses to quit while a background terminal is running (E947); this ends them on exit, like nvim
 augroup terminal_kill
@@ -236,11 +270,30 @@ augroup terminal_kill
   autocmd TerminalOpen * call term_setkill(str2nr(expand('<abuf>')), 'hup')
 augroup END
 
-let g:session_autosave = 'no'
-let g:session_autoload = 'no'
-nnoremap <Leader>ss :SaveSession<Space>
-nnoremap <Leader>sl :OpenSession<Space>
-nnoremap <Leader>sd :DeleteSession<Space>
+" Terminal windows always keep their terminal (commands like :edit or :bnext can't replace it)
+" and look the same in normal mode (C-n) as in terminal mode: dark background, no line numbers, no ~
+augroup terminal_window
+  autocmd!
+  autocmd User FloatermOpen setlocal winfixbuf nonumber norelativenumber wincolor=Terminal | let &l:fillchars = 'eob: '
+augroup END
+
+" vim-terminal-tabs: C-\ hides the terminal or shows the one shown last (N C-\ terminal N, like toggleterm),
+" Russian layout duplicates, Option keys that work only inside the terminal, colors
+let g:terminal_tabs_mappings = {
+      \ 'toggle': ['<C-\>', '<C-ё>'],
+      \ 'new': ['<Leader>tn', '<Leader>ет'],
+      \ 'close': ['<Leader>tx', '<Leader>еч'],
+      \ 'next': ['<Leader>tl', '<Leader>ед'],
+      \ 'prev': ['<Leader>th', '<Leader>ер'],
+      \ 'rename': ['<Leader>tr', '<Leader>ек'],
+      \ }
+let g:terminal_tabs_terminal_mappings = {
+      \ 'toggle': ['<C-\>', '<C-ё>'],
+      \ 'new': '<M-n>', 'close': '<M-x>', 'next': '<M-l>', 'prev': '<M-h>', 'rename': '<M-r>',
+      \ }
+highlight TerminalTabSel guifg=#282828 guibg=#83a598 ctermfg=235 ctermbg=109 gui=bold cterm=bold
+highlight TerminalTab guifg=#a89984 guibg=#3c3836 ctermfg=246 ctermbg=237
+highlight TerminalTabFill guibg=#3c3836 ctermbg=237
 
 let g:minimap_git_colors = 1
 nnoremap <silent> <Leader>mo :Minimap<CR>
@@ -248,6 +301,11 @@ nnoremap <silent> <Leader>mc :MinimapClose<CR>
 nnoremap <silent> <Leader>mm :MinimapToggle<CR>
 
 nmap пв gd
+nmap пк gr
+nmap пш gi
+nmap <Leader>сф <Leader>ca
+nmap хв [d
+nmap ъв ]d
 nnoremap <silent> <C-d> <C-d>zz
 nnoremap <silent> <C-в> <C-d>zz
 nnoremap <silent> <C-u> <C-u>zz
@@ -256,6 +314,9 @@ nnoremap <Up> <Nop>
 nnoremap <Down> <Nop>
 nnoremap <Left> <Nop>
 nnoremap <Right> <Nop>
+" With "Use Option as Meta key" (Terminal → Settings → Profiles → Keyboard) the terminal sends
+" Option+key as Esc+key; this tells Vim which of those are Alt keys
+execute "set <M-h>=\eh <M-j>=\ej <M-k>=\ek <M-l>=\el <M-n>=\en <M-x>=\ex <M-r>=\er <M-3>=\e3"
 inoremap <M-3> #
 nnoremap <silent> <Leader><Leader>h :nohlsearch<CR>
 nnoremap <silent> <Leader><Leader>р :nohlsearch<CR>
