@@ -1,5 +1,7 @@
 # Vim config for Go
 
+![File tree, Go code with an LSP error, git signs and blame, terminal tabs below](assets/overview.png)
+
 ## Installation on macOS
 
 Requires [Homebrew](https://brew.sh) and Go. Copy the whole block into the terminal:
@@ -79,6 +81,8 @@ Don't run `:PlugUpgrade`: it moves vim-plug off the pinned version.
 | `<leader>fb` | open buffers |
 | `<leader>fh` | Vim help |
 
+![Finding a file with a preview](assets/find-files.png)
+
 In the finder: `C-j` / `C-k` move, `Enter` opens, `C-v` / `C-x` / `C-t` open in a vertical split / horizontal split / tab, `Esc` closes.
 
 ### Buffers and windows
@@ -114,6 +118,8 @@ Saving a `.go` file runs goimports: it formats the code and adds or removes impo
 ### Completion
 
 The menu opens while typing, the first item is selected.
+
+![Completion of http.Status constants with docs and the function signature](assets/completion.png)
 
 | Keys | Action |
 |---|---|
@@ -212,6 +218,8 @@ Git badges (`git status -s` format: left is staged, right is unstaged):
 | Keys | Action |
 |---|---|
 Terminals open in tabs, listed in the terminal's status line ([vim-terminal-tabs](https://github.com/vlds1/vim-terminal-tabs)).
+
+![Terminal tabs](assets/terminal-tabs.png)
 
 | Keys | Action |
 |---|---|
