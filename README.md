@@ -2,29 +2,45 @@
 
 ## Installation on macOS
 
+Requires [Homebrew](https://brew.sh) and Go. Copy the whole block into the terminal:
+
 ```sh
-xcode-select --install
+setopt interactivecomments 2>/dev/null
+
+# Command line tools (git, compiler), if missing
+xcode-select -p >/dev/null 2>&1 || xcode-select --install
+
+# Vim and the tools the config uses
 brew install vim ripgrep code-minimap
+
+# Go language server
 go install golang.org/x/tools/gopls@latest
+
+# Back up an existing ~/.vimrc
+[ -f ~/.vimrc ] && mv ~/.vimrc ~/.vimrc.backup
+
+# Download the config
+git clone https://github.com/vlds1/vim-for-go.git ~/vim-for-go
+
+# Use it as ~/.vimrc
+ln -s ~/vim-for-go/.vimrc ~/.vimrc
+
+# Directory for swap files
+mkdir -p ~/.vim/swap
+
+# Plugin manager vim-plug, pinned version
+curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/4c4e56b5f7384369927a075804b6a17de7644edd/plug.vim
+
+# Install the plugins
+vim -es -u ~/.vimrc -i NONE -c 'PlugInstall --sync' -c 'qa'
 ```
 
+The first line lets zsh accept the comments when the block is pasted.
+
 Requirements:
-- Go (Homebrew, goenv or go.dev);
 - Vim 9.1+; `which vim` must print `/opt/homebrew/bin/vim`, not `/usr/bin/vim`;
 - gopls in `~/go/bin/gopls`; if your `GOPATH` is different, change `path: '$HOME/go/bin/gopls'` in `.vimrc`;
 - a terminal with true color support (iTerm2, kitty, WezTerm, Ghostty, Alacritty).
-
-Install the config and plugins:
-
-```sh
-[ -f ~/.vimrc ] && mv ~/.vimrc ~/.vimrc.backup
-git clone git@github.com:vlds1/vim-for-go.git ~/vim-for-go
-ln -s ~/vim-for-go/.vimrc ~/.vimrc
-mkdir -p ~/.vim/swap
-curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
-  https://raw.githubusercontent.com/junegunn/vim-plug/4c4e56b5f7384369927a075804b6a17de7644edd/plug.vim
-vim -es -u ~/.vimrc -i NONE -c 'PlugInstall --sync' -c 'qa'
-```
 
 Check: open a `.go` file in a module with `go.mod`; errors appear at the end of lines, `gd` jumps to the definition.
 
