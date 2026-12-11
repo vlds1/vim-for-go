@@ -164,6 +164,14 @@ nnoremap <silent> <Leader>h :bprevious<CR>
 nnoremap <silent> <Leader>р :bprevious<CR>
 nnoremap <silent> <Leader>x :bd<CR>
 nnoremap <silent> <Leader>ч :bd<CR>
+nnoremap <Leader>H <C-w>h
+nnoremap <Leader>J <C-w>j
+nnoremap <Leader>K <C-w>k
+nnoremap <Leader>L <C-w>l
+nnoremap <Leader>Р <C-w>h
+nnoremap <Leader>О <C-w>j
+nnoremap <Leader>Л <C-w>k
+nnoremap <Leader>Д <C-w>l
 nmap <Leader>1 <Plug>AirlineSelectTab1
 nmap <Leader>2 <Plug>AirlineSelectTab2
 nmap <Leader>3 <Plug>AirlineSelectTab3

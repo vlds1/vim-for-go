@@ -141,7 +141,7 @@ So that a fresh install behaves exactly like the tested setup, versions are spli
 ## Basics
 
 - **Leader is Space.** `<leader>e` means: press Space, then `e`. The local leader is `\`.
-- **Russian keyboard layout.** Normal mode commands also work in the Russian layout: `о` moves down like `j`, `Ж` opens the command line like `:`. The main `<leader>` bindings have Russian duplicates, for example `<leader>у` = `<leader>e`. Duplicates exist for the file tree (including `<leader>ъ` / `<leader>х` for its width), search, buffers, git, multiple cursors and clearing search highlight. These work only in the English layout: `<leader>rn`, search and replace (`<leader>sw`, `<leader>sp`, `<leader>S`), sessions (`<leader>ss`, `<leader>sl`, `<leader>sd`) and the minimap (`<leader>mo`, `<leader>mc`, `<leader>mm`).
+- **Russian keyboard layout.** Normal mode commands also work in the Russian layout: `о` moves down like `j`, `Ж` opens the command line like `:`. The main `<leader>` bindings have Russian duplicates, for example `<leader>у` = `<leader>e`. Duplicates exist for the file tree (including `<leader>ъ` / `<leader>х` for its width), search, buffers, window navigation (`<leader>Р` / `<leader>О` / `<leader>Л` / `<leader>Д` = `<leader>H` / `<leader>J` / `<leader>K` / `<leader>L`), git, multiple cursors and clearing search highlight. These work only in the English layout: `<leader>rn`, search and replace (`<leader>sw`, `<leader>sp`, `<leader>S`), sessions (`<leader>ss`, `<leader>sl`, `<leader>sd`) and the minimap (`<leader>mo`, `<leader>mc`, `<leader>mm`).
 - **Arrow keys are disabled in normal mode,** use `hjkl`. **The mouse is disabled.**
 - **The clipboard is shared with macOS:** `y` copies to the system clipboard, `p` pastes from it.
 - **Swap files** are kept in `~/.vim/swap`, not next to your project files.
@@ -172,6 +172,20 @@ Inside the finder: type to filter; `C-j` / `C-k` move through the list; `Enter` 
 | `<leader>l` / `<leader>h` | next / previous buffer |
 | `<leader>1` … `<leader>9` | go to the buffer with that number in the top bar |
 | `<leader>x` | close the current buffer |
+
+### Windows
+
+Move between windows (the file tree, files in splits, the terminal) with `<leader>` and an uppercase `H` / `J` / `K` / `L`. Press Space, then Shift and the letter. The lowercase `<leader>h` / `<leader>l` still switch buffers.
+
+| Keys | Action |
+|---|---|
+| `<leader>H` | go to the window on the left, e.g. the file tree |
+| `<leader>J` | go to the window below, e.g. the terminal |
+| `<leader>K` | go to the window above |
+| `<leader>L` | go to the window on the right |
+| `C-w p` | go back to the previous window |
+
+The terminal spans the full width at the bottom, so `<leader>K` from it goes to the window above the cursor; `C-w p` returns exactly to the window you came from. Inside the terminal, press `C-n` first to leave typing mode.
 
 ### Go code (LSP)
 
@@ -294,7 +308,7 @@ Useful commands: `:Git push`, `:Git pull`, `:Git blame`, `:Git log`, `:Gvdiffspl
 
 ### File tree
 
-`<leader>e` opens the tree on the left and reveals the current file in it; pressing `<leader>e` again closes it (`q` inside the tree closes it too). Opening a file does not close the tree: the file opens in the window next to it. Folders are blue and bold; a closed folder is marked `>`, an open one `v`.
+`<leader>e` opens the tree on the left and reveals the current file in it; pressing `<leader>e` again closes it (`q` inside the tree closes it too). Opening a file does not close the tree: the file opens in the window next to it. To jump back into the tree from a file, press `<leader>H`. Folders are blue and bold; a closed folder is marked `>`, an open one `v`.
 
 The tree is 48 columns wide. You can change the width from anywhere, the tree or the file window:
 
@@ -354,7 +368,7 @@ Keys inside the tree:
 | `C-\` | open or show terminal #1 (at the bottom, 70% of the height) |
 | `2 C-\`, `3 C-\`, … | separate terminals #2, #3 and so on |
 | `C-\` inside a terminal | hide the terminal; the shell keeps running |
-| `C-n` inside a terminal | switch to normal mode to scroll the output and copy; `i` goes back to typing |
+| `C-n` inside a terminal | switch to normal mode to scroll the output, copy, or move to another window with `<leader>K` / `<leader>H`; `i` goes back to typing |
 | `C-w .` inside a terminal | send `Ctrl-w` to the shell (Vim itself uses `Ctrl-w` for window commands) |
 | `:FloatermKill` | close the current terminal for good |
 
