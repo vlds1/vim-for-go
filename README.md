@@ -28,8 +28,8 @@ git clone https://github.com/vlds1/vim-for-go.git ~/vim-for-go
 # Use it as ~/.vimrc
 ln -s ~/vim-for-go/.vimrc ~/.vimrc
 
-# Directory for swap files
-mkdir -p ~/.vim/swap
+# Directories for swap files and undo history
+mkdir -p ~/.vim/swap ~/.vim/undo
 
 # Plugin manager vim-plug, pinned version
 curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/4c4e56b5f7384369927a075804b6a17de7644edd/plug.vim

@@ -40,12 +40,12 @@ set langmap=ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯЖХЪ;ABCDEFGHI
 " Without this, langmap is applied to the output of mappings and breaks them
 set nolangremap
 set hidden autoread
-set incsearch hlsearch
+set incsearch hlsearch ignorecase smartcase
 set backspace=indent,eol,start
 set laststatus=2
 set wildmenu wildoptions=pum
 set ttimeout ttimeoutlen=50
-set number
+set number signcolumn=yes
 set expandtab smartindent autoindent tabstop=4 shiftwidth=4
 set mouse=
 set colorcolumn=140
@@ -55,6 +55,7 @@ set undolevels=1000 undoreload=10000
 set clipboard=unnamed
 set updatetime=500
 set directory=$HOME/.vim/swap//
+set undofile undodir=$HOME/.vim/undo//
 set completeopt=menuone,noinsert,popup
 
 let g:gruvbox_sign_column = 'bg0'
@@ -137,6 +138,7 @@ augroup END
 augroup fern_maps
   autocmd!
   autocmd FileType fern {
+    nmap <buffer> <Plug>(fern-action-expand) <Plug>(fern-action-expand:stay)
     nmap <buffer><expr><nowait> <CR> fern#smart#leaf("\<Plug>(fern-action-open)", "\<Plug>(fern-action-expand)", "\<Plug>(fern-action-collapse)")
     nmap <buffer><expr><nowait> o fern#smart#leaf("\<Plug>(fern-action-open)", "\<Plug>(fern-action-expand)", "\<Plug>(fern-action-collapse)")
     nmap <buffer><expr><nowait> щ fern#smart#leaf("\<Plug>(fern-action-open)", "\<Plug>(fern-action-expand)", "\<Plug>(fern-action-collapse)")
@@ -228,7 +230,7 @@ nmap <Leader>прз <Plug>(GitGutterPreviewHunk)
 nmap <Leader>ghu <Plug>(GitGutterUndoHunk)
 nmap <Leader>прг <Plug>(GitGutterUndoHunk)
 
-let g:inline_blame_delay = 1000
+let g:inline_blame_delay = 300
 let g:inline_blame_format = '<commit-short> • <author>, <author-time> - <summary>'
 
 let g:Illuminate_delay = 300
@@ -272,7 +274,7 @@ augroup END
 " and look the same in normal mode (C-n) as in terminal mode: dark background, no line numbers, no ~
 augroup terminal_window
   autocmd!
-  autocmd User FloatermOpen setlocal winfixbuf nonumber norelativenumber wincolor=Terminal | let &l:fillchars = 'eob: '
+  autocmd User FloatermOpen setlocal winfixbuf nonumber norelativenumber signcolumn=no wincolor=Terminal | let &l:fillchars = 'eob: '
 augroup END
 
 " vim-terminal-tabs: C-\ hides the terminal or shows the one shown last (N C-\ terminal N, like toggleterm),
