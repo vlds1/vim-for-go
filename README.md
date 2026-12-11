@@ -41,7 +41,7 @@ vim -es -N -u ~/.vimrc -i NONE -c 'PlugInstall --sync' -c 'qa'
 The first line lets zsh accept the comments when the block is pasted.
 
 Requirements:
-- Vim 9.1+; `which vim` must print `/opt/homebrew/bin/vim`, not `/usr/bin/vim`;
+- Vim 9.1+ from Homebrew; `which vim` must print `/opt/homebrew/bin/vim` (`/usr/local/bin/vim` on Intel Macs), not `/usr/bin/vim`;
 - gopls in `~/go/bin/gopls` and goimports in `~/go/bin/goimports`; if your `GOPATH` is different, change both paths in `.vimrc`;
 - a terminal with true color support (macOS Terminal 2.15+, iTerm2, kitty, WezTerm, Ghostty, Alacritty);
 - for the `Option` keys in macOS Terminal: Settings → Profiles → Keyboard → "Use Option as Meta key".
