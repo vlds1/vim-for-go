@@ -108,14 +108,18 @@ let g:fern#default_hidden = 1
 let g:fern#renderer#default#leaf_symbol = '  '
 let g:fern#renderer#default#collapsed_symbol = '> '
 let g:fern#renderer#default#expanded_symbol = 'v '
+highlight FernBranchText guifg=#83a598 ctermfg=109 gui=bold cterm=bold
+highlight link FernBranchSymbol FernBranchText
+highlight link FernRootText FernBranchText
+let g:fern#disable_drawer_hover_popup = 1
 augroup fern_maps
   autocmd!
   autocmd FileType fern {
-    nmap <buffer><expr><nowait> <CR> fern#smart#leaf("\<Plug>(fern-action-open)\<Cmd>FernDo close -drawer -stay\<CR>", "\<Plug>(fern-action-expand)", "\<Plug>(fern-action-collapse)")
-    nmap <buffer><expr><nowait> o fern#smart#leaf("\<Plug>(fern-action-open)\<Cmd>FernDo close -drawer -stay\<CR>", "\<Plug>(fern-action-expand)", "\<Plug>(fern-action-collapse)")
-    nmap <buffer><expr><nowait> щ fern#smart#leaf("\<Plug>(fern-action-open)\<Cmd>FernDo close -drawer -stay\<CR>", "\<Plug>(fern-action-expand)", "\<Plug>(fern-action-collapse)")
-    nmap <buffer><nowait> s <Plug>(fern-action-open:vsplit)<Cmd>FernDo close -drawer -stay<CR>
-    nmap <buffer><nowait> S <Plug>(fern-action-open:split)<Cmd>FernDo close -drawer -stay<CR>
+    nmap <buffer><expr><nowait> <CR> fern#smart#leaf("\<Plug>(fern-action-open)", "\<Plug>(fern-action-expand)", "\<Plug>(fern-action-collapse)")
+    nmap <buffer><expr><nowait> o fern#smart#leaf("\<Plug>(fern-action-open)", "\<Plug>(fern-action-expand)", "\<Plug>(fern-action-collapse)")
+    nmap <buffer><expr><nowait> щ fern#smart#leaf("\<Plug>(fern-action-open)", "\<Plug>(fern-action-expand)", "\<Plug>(fern-action-collapse)")
+    nmap <buffer><nowait> s <Plug>(fern-action-open:vsplit)
+    nmap <buffer><nowait> S <Plug>(fern-action-open:split)
     nmap <buffer><nowait> w <Plug>(fern-action-open:select)
     nmap <buffer><nowait> C <Plug>(fern-action-collapse)
     nmap <buffer><nowait> a <Plug>(fern-action-new-path)
@@ -134,8 +138,12 @@ augroup fern_maps
     nmap <buffer> g. <Plug>(fern-action-repeat)
   }
 augroup END
-nnoremap <silent> <Leader>e :Fern . -drawer -width=40 -reveal=% -toggle<CR>
-nnoremap <silent> <Leader>у :Fern . -drawer -width=40 -reveal=% -toggle<CR>
+nnoremap <silent> <Leader>e :Fern . -drawer -width=48 -reveal=% -toggle<CR>
+nnoremap <silent> <Leader>у :Fern . -drawer -width=48 -reveal=% -toggle<CR>
+nnoremap <silent> <Leader>] :FernDo 5wincmd > -drawer -stay<CR>
+nnoremap <silent> <Leader>ъ :FernDo 5wincmd > -drawer -stay<CR>
+nnoremap <silent> <Leader>[ :FernDo 5wincmd <lt> -drawer -stay<CR>
+nnoremap <silent> <Leader>х :FernDo 5wincmd <lt> -drawer -stay<CR>
 nnoremap <silent> <Leader>gs :Git<CR>
 nnoremap <silent> <Leader>пы :Git<CR>
 
@@ -207,6 +215,7 @@ nnoremap <Leader>sp :CtrlSF <C-R><C-W> %<CR>
 
 let g:floaterm_wintype = 'split'
 let g:floaterm_height = 0.7
+highlight Terminal guifg=#ebdbb2 guibg=#1d2021 ctermfg=223 ctermbg=234
 " N<C-\> toggles terminal number N (the first one without a count), like toggleterm
 nnoremap <silent> <C-\> :<C-u>execute 'FloatermToggle term' . v:count1<CR>
 nnoremap <silent> <C-ё> :<C-u>execute 'FloatermToggle term' . v:count1<CR>

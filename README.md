@@ -141,7 +141,7 @@ So that a fresh install behaves exactly like the tested setup, versions are spli
 ## Basics
 
 - **Leader is Space.** `<leader>e` means: press Space, then `e`. The local leader is `\`.
-- **Russian keyboard layout.** Normal mode commands also work in the Russian layout: `о` moves down like `j`, `Ж` opens the command line like `:`. The main `<leader>` bindings have Russian duplicates, for example `<leader>у` = `<leader>e`. Duplicates exist for the file tree, search, buffers, git, multiple cursors and clearing search highlight. These work only in the English layout: `<leader>rn`, search and replace (`<leader>sw`, `<leader>sp`, `<leader>S`), sessions (`<leader>ss`, `<leader>sl`, `<leader>sd`) and the minimap (`<leader>mo`, `<leader>mc`, `<leader>mm`).
+- **Russian keyboard layout.** Normal mode commands also work in the Russian layout: `о` moves down like `j`, `Ж` opens the command line like `:`. The main `<leader>` bindings have Russian duplicates, for example `<leader>у` = `<leader>e`. Duplicates exist for the file tree (including `<leader>ъ` / `<leader>х` for its width), search, buffers, git, multiple cursors and clearing search highlight. These work only in the English layout: `<leader>rn`, search and replace (`<leader>sw`, `<leader>sp`, `<leader>S`), sessions (`<leader>ss`, `<leader>sl`, `<leader>sd`) and the minimap (`<leader>mo`, `<leader>mc`, `<leader>mm`).
 - **Arrow keys are disabled in normal mode,** use `hjkl`. **The mouse is disabled.**
 - **The clipboard is shared with macOS:** `y` copies to the system clipboard, `p` pastes from it.
 - **Swap files** are kept in `~/.vim/swap`, not next to your project files.
@@ -157,6 +157,7 @@ In the tables below, `C-x` means `Ctrl` + `x` and `<leader>` is Space.
 | Keys | Action |
 |---|---|
 | `<leader>e` | open or close the file tree (details in [File tree](#file-tree)) |
+| `<leader>]` / `<leader>[` | make the file tree wider / narrower |
 | `C-p` | find a file by name |
 | `<leader>fg` | live text search across the project: results update as you type |
 | `<leader>fb` | list of open buffers |
@@ -293,7 +294,18 @@ Useful commands: `:Git push`, `:Git pull`, `:Git blame`, `:Git log`, `:Gvdiffspl
 
 ### File tree
 
-`<leader>e` opens the tree on the left and reveals the current file in it. Pressing `<leader>e` again or `q` closes the tree. When you open a file with `Enter`, `o`, `s` or `S`, the tree closes by itself. A closed folder is marked `>`, an open one `v`.
+`<leader>e` opens the tree on the left and reveals the current file in it; pressing `<leader>e` again closes it (`q` inside the tree closes it too). Opening a file does not close the tree: the file opens in the window next to it. Folders are blue and bold; a closed folder is marked `>`, an open one `v`.
+
+The tree is 48 columns wide. You can change the width from anywhere, the tree or the file window:
+
+| Keys | Action |
+|---|---|
+| `<leader>]` | make the tree 5 columns wider |
+| `<leader>[` | make the tree 5 columns narrower |
+
+The width you set stays until you restart Vim, even if you close and reopen the tree.
+
+Keys inside the tree:
 
 | Key | Action |
 |---|---|
@@ -318,6 +330,23 @@ Useful commands: `:Git push`, `:Git pull`, `:Git blame`, `:Git log`, `:Gvdiffspl
 
 `vim .` in a project folder opens the tree full screen. Pick a file and it opens in place of the tree.
 
+**Git status in the tree.** A badge in square brackets after a name shows its git status, like `git status -s`. The left character is what is staged (`git add` done), the right one is what changed in the working tree but is not staged yet; a space means no change on that side.
+
+| Badge | Meaning |
+|---|---|
+| `[??]` | new file that git does not track yet (never added) |
+| `[!!]` | ignored by `.gitignore` |
+| `[ M]` | modified, not staged |
+| `[M ]` | modified and staged |
+| `[MM]` | staged, then modified again |
+| `[A ]` | new file, staged |
+| `[ D]` / `[D ]` | deleted, not staged / staged |
+| `[R ]` | renamed, staged |
+| `[UU]` | merge conflict: changed on both sides |
+| `[ -]` on a folder | the folder contains unstaged changes or new files |
+| `[- ]` on a folder | the folder contains staged changes |
+| `[--]` on a folder | the folder contains both |
+
 ### Terminal
 
 | Keys | Action |
@@ -328,6 +357,8 @@ Useful commands: `:Git push`, `:Git pull`, `:Git blame`, `:Git log`, `:Gvdiffspl
 | `C-n` inside a terminal | switch to normal mode to scroll the output and copy; `i` goes back to typing |
 | `C-w .` inside a terminal | send `Ctrl-w` to the shell (Vim itself uses `Ctrl-w` for window commands) |
 | `:FloatermKill` | close the current terminal for good |
+
+The terminal has a slightly darker background than the editor, so it doesn't blend with the code. The fzf finder windows are terminals too, so they get the same background.
 
 When you quit Vim (`:q`, `:qa`), background terminals are closed automatically.
 
