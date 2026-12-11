@@ -174,7 +174,7 @@ In results: `Enter` opens, `p` previews, `C-j` / `C-k` next / previous match, `q
 | `<leader>ghu` | revert the hunk |
 | `:GitGutterNextHunk` / `:GitGutterPrevHunk` | next / previous hunk |
 | `:GitGutterStageHunk` | stage the hunk |
-| `:BlamerToggle` | toggle inline blame |
+| `:InlineBlameToggle` | toggle the blame of the cursor line |
 | `<leader>gs` | git status |
 | `:Git push` / `pull` / `blame` / `log`, `:Gvdiffsplit` | git commands |
 
@@ -265,7 +265,7 @@ Quitting Vim closes background terminals.
 [fern.vim](https://github.com/lambdalisue/fern.vim) + [fern-git-status](https://github.com/lambdalisue/fern-git-status.vim) + [fern-hijack](https://github.com/lambdalisue/fern-hijack.vim),
 [vim-airline](https://github.com/vim-airline/vim-airline),
 [vim-gitgutter](https://github.com/airblade/vim-gitgutter),
-[blamer.nvim](https://github.com/APZelos/blamer.nvim),
+[vim-inline-blame](https://github.com/vlds1/vim-inline-blame),
 [conflict-marker.vim](https://github.com/rhysd/conflict-marker.vim),
 [vim-fugitive](https://github.com/tpope/vim-fugitive),
 [vim-surround](https://github.com/tpope/vim-surround),

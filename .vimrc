@@ -15,7 +15,7 @@ Plug 'lambdalisue/fern-git-status.vim', { 'commit': '151336335d3b6975153dad77e60
 Plug 'lambdalisue/fern-hijack.vim', { 'commit': 'f65524899231b15528066744e714fb344abf0892' }
 Plug 'vim-airline/vim-airline', { 'commit': '059052c8ed4252e90398271c831a9aafd35a84c9' }
 Plug 'airblade/vim-gitgutter', { 'commit': '90b75207bd9b55d8ac4af15f72b4e935462014d0' }
-Plug 'APZelos/blamer.nvim', { 'commit': 'e0d43c11697300eb68f00d69df8b87deb0bf52dc' }
+Plug 'vlds1/vim-inline-blame', { 'commit': 'fde8e1da29eb95f1bcc575e2dc190dea8066f250' }
 Plug 'rhysd/conflict-marker.vim', { 'commit': '62742b2ffe7a433988759c67b5c5a22eff74a14b' }
 Plug 'tpope/vim-fugitive', { 'commit': '3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0' }
 Plug 'tpope/vim-surround', { 'commit': '3d188ed2113431cf8dac77be61b842acb64433d9' }
@@ -228,10 +228,8 @@ nmap <Leader>прз <Plug>(GitGutterPreviewHunk)
 nmap <Leader>ghu <Plug>(GitGutterUndoHunk)
 nmap <Leader>прг <Plug>(GitGutterUndoHunk)
 
-let g:blamer_enabled = 1
-let g:blamer_delay = 1000
-let g:blamer_relative_time = 1
-let g:blamer_template = '<commit-short> • <author>, <author-time> - <summary>'
+let g:inline_blame_delay = 1000
+let g:inline_blame_format = '<commit-short> • <author>, <author-time> - <summary>'
 
 let g:Illuminate_delay = 300
 let g:Illuminate_ftblacklist = ['fugitive', 'fern']
