@@ -12,8 +12,14 @@ setopt interactivecomments 2>/dev/null
 # Command line tools (git, compiler), if missing
 xcode-select -p >/dev/null 2>&1 || xcode-select --install
 
+# Homebrew first in PATH, in this and every new terminal: otherwise the older macOS /usr/bin/vim runs
+BREW=$(command -v /opt/homebrew/bin/brew /usr/local/bin/brew | head -1)
+eval "$($BREW shellenv)"
+grep -qs 'brew shellenv' ~/.zprofile || echo "eval \"\$($BREW shellenv)\"" >> ~/.zprofile
+
 # Vim and the tools the config uses
 brew install vim ripgrep code-minimap
+hash -r
 
 # Go language server and import fixer
 go install golang.org/x/tools/gopls@latest
@@ -36,12 +42,15 @@ curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.c
 
 # Install the plugins
 vim -es -N -u ~/.vimrc -i NONE -c 'PlugInstall --sync' -c 'qa'
+
+# Check: must print /opt/homebrew/bin/vim (/usr/local/bin/vim on Intel Macs), not /usr/bin/vim
+which vim
 ```
 
 The first line lets zsh accept the comments when the block is pasted.
 
 Requirements:
-- Vim 9.1+ from Homebrew; `which vim` must print `/opt/homebrew/bin/vim` (`/usr/local/bin/vim` on Intel Macs), not `/usr/bin/vim`;
+- Vim from Homebrew: `which vim` must print `/opt/homebrew/bin/vim` (`/usr/local/bin/vim` on Intel Macs). macOS has its own older `/usr/bin/vim`; the block puts Homebrew first in `PATH` through `~/.zprofile`, for new terminal windows too;
 - gopls in `~/go/bin/gopls` and goimports in `~/go/bin/goimports`; if your `GOPATH` is different, change both paths in `.vimrc`;
 - a terminal with true color support (macOS Terminal 2.15+, iTerm2, kitty, WezTerm, Ghostty, Alacritty);
 - for the `Option` keys in macOS Terminal: Settings → Profiles → Keyboard → "Use Option as Meta key".
@@ -244,6 +253,7 @@ Quitting Vim closes background terminals.
 
 | Problem | Fix |
 |---|---|
+| `which vim` prints `/usr/bin/vim`, the file tree isn't darker | Homebrew is not in `PATH`: run the `BREW=` lines of the installation block, open a new terminal window |
 | Vim doesn't start after `brew upgrade` | `brew upgrade vim`, or `brew reinstall vim` |
 | No diagnostics, completion or `gd` | check `~/go/bin/gopls`, `go.mod`, `:LspShowAllServers`, `:LspServer restart` |
 | Unknown command or color scheme errors | `:PlugInstall`, restart Vim |

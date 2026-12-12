@@ -133,7 +133,11 @@ let g:fern#disable_drawer_hover_popup = 1
 highlight link FernWindow Terminal
 augroup fern_window
   autocmd!
-  autocmd FileType fern setlocal nonumber norelativenumber winhighlight=Normal:FernWindow,SignColumn:FernWindow | let &l:fillchars = 'eob: '
+  autocmd FileType fern setlocal nonumber norelativenumber | let &l:fillchars = 'eob: '
+  " 'winhighlight' appeared in Vim 9.2; without the check the tree breaks in the older macOS /usr/bin/vim
+  if exists('+winhighlight')
+    autocmd FileType fern setlocal winhighlight=Normal:FernWindow,SignColumn:FernWindow
+  endif
 augroup END
 augroup fern_maps
   autocmd!
