@@ -36,6 +36,9 @@ call plug#end()
 packadd! comment
 
 set encoding=utf-8
+" Icons like ⏸ and ⏺ take one cell, as in Terminal and in programs; Vim's 'emoji' gives them two,
+" and full-screen programs in the terminal leave stray characters
+set noemoji
 set langmap=ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯЖХЪ;ABCDEFGHIJKLMNOPQRSTUVWXYZ:{},фисвуапршолдьтщзйкыегмцчня;abcdefghijklmnopqrstuvwxyz
 " Without this, langmap is applied to the output of mappings and breaks them
 set nolangremap
