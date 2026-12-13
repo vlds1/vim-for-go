@@ -30,7 +30,7 @@ Plug 'voldikss/vim-floaterm', { 'commit': 'a5eceb4b74284853c9ca6845e83cd81b7c441
 Plug 'wfxr/minimap.vim', { 'commit': '28c530f8e0929b73ef27c86f705ff8bcfcec97d8' }
 Plug 'moll/vim-bbye', { 'commit': '25ef93ac5a87526111f43e5110675032dbcacf56' }
 Plug 'sbdchd/neoformat', { 'commit': '9d95e5ca3ab263363758d5b1d7a174a30556ab2d' }
-Plug 'vlds1/vim-terminal-tabs', { 'commit': 'fe9c86c4420bb8c13ca484fbe03fff95cad361ce' }
+Plug 'vlds1/vim-terminal-tabs', { 'commit': '933c48afa0b7646e8f5f775aaaddb066a8f373e3' }
 call plug#end()
 
 packadd! comment
