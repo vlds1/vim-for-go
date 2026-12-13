@@ -212,11 +212,27 @@ nnoremap <Leader>Р <C-w>h
 nnoremap <Leader>О <C-w>j
 nnoremap <Leader>Л <C-w>k
 nnoremap <Leader>Д <C-w>l
+" With "Use Option as Meta key" (Terminal → Settings → Profiles → Keyboard) the terminal sends
+" Option+key as Esc+key; this tells Vim which of those are Alt keys
+execute "set <M-h>=\eh <M-j>=\ej <M-k>=\ek <M-l>=\el <M-n>=\en <M-x>=\ex <M-r>=\er <M-3>=\e3"
+" Option with the Russian layout (Esc+р and so on) has no <M-…> names in Vim; <t_rh> and the rest name
+" these codes and are mapped next to <M-h> and the rest. The last byte of р is 0x80, which Vim reads as 0x80 0xfe X
+execute "set <t_rh>=\eр\xfeX <t_rj>=\eо <t_rk>=\eл <t_rl>=\eд <t_rn>=\eт <t_rx>=\eч <t_rr>=\eк"
+" Where they aren't mapped they would type their names (<t_rh>): in Insert and Command-line mode they type the letter,
+" in the terminal Option+о/л reach the program as before
+noremap! <t_rh> р| noremap! <t_rj> о| noremap! <t_rk> л| noremap! <t_rl> д
+noremap! <t_rn> т| noremap! <t_rx> ч| noremap! <t_rr> к
+tnoremap <t_rj> <Esc>о| tnoremap <t_rk> <Esc>л
+inoremap <M-3> #
 " Option+h/j/k/l move between windows too; inside a terminal Option+h/l switch its tabs instead
 nnoremap <M-h> <C-w>h
 nnoremap <M-j> <C-w>j
 nnoremap <M-k> <C-w>k
 nnoremap <M-l> <C-w>l
+nnoremap <t_rh> <C-w>h
+nnoremap <t_rj> <C-w>j
+nnoremap <t_rk> <C-w>k
+nnoremap <t_rl> <C-w>l
 nmap <Leader>1 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab1
 nmap <Leader>2 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab2
 nmap <Leader>3 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab3
@@ -293,7 +309,8 @@ let g:terminal_tabs_mappings = {
       \ }
 let g:terminal_tabs_terminal_mappings = {
       \ 'toggle': ['<C-\>', '<C-ё>'],
-      \ 'new': '<M-n>', 'close': '<M-x>', 'next': '<M-l>', 'prev': '<M-h>', 'rename': '<M-r>',
+      \ 'new': ['<M-n>', '<t_rn>'], 'close': ['<M-x>', '<t_rx>'], 'next': ['<M-l>', '<t_rl>'],
+      \ 'prev': ['<M-h>', '<t_rh>'], 'rename': ['<M-r>', '<t_rr>'],
       \ }
 highlight TerminalTabSel guifg=#282828 guibg=#83a598 ctermfg=235 ctermbg=109 gui=bold cterm=bold
 highlight TerminalTab guifg=#a89984 guibg=#3c3836 ctermfg=246 ctermbg=237
@@ -318,9 +335,5 @@ nnoremap <Up> <Nop>
 nnoremap <Down> <Nop>
 nnoremap <Left> <Nop>
 nnoremap <Right> <Nop>
-" With "Use Option as Meta key" (Terminal → Settings → Profiles → Keyboard) the terminal sends
-" Option+key as Esc+key; this tells Vim which of those are Alt keys
-execute "set <M-h>=\eh <M-j>=\ej <M-k>=\ek <M-l>=\el <M-n>=\en <M-x>=\ex <M-r>=\er <M-3>=\e3"
-inoremap <M-3> #
 nnoremap <silent> <Leader><Leader>h :nohlsearch<CR>
 nnoremap <silent> <Leader><Leader>р :nohlsearch<CR>

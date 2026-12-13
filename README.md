@@ -73,7 +73,7 @@ Don't run `:PlugUpgrade`: it moves vim-plug off the pinned version.
 ## Basics
 
 - Leader is Space, local leader is `\`. `C-x` below means `Ctrl` + `x`.
-- Normal mode commands work in the Russian layout. Most `<leader>` bindings have Russian duplicates (`<leader>у` = `<leader>e`), except `<leader>rn`, search and replace and the minimap. `Option` keys work only in the English layout.
+- Normal mode commands work in the Russian layout. Most `<leader>` bindings have Russian duplicates (`<leader>у` = `<leader>e`), except `<leader>rn`, search and replace and the minimap. `Option` keys work in both layouts (`Option+д` = `Option+l`).
 - Arrow keys in normal mode and the mouse are disabled.
 - `y` / `p` use the macOS clipboard.
 
@@ -258,7 +258,7 @@ Quitting Vim closes background terminals.
 | No diagnostics, completion or `gd` | check `~/go/bin/gopls`, `go.mod`, `:LspShowAllServers`, `:LspServer restart` |
 | Unknown command or color scheme errors | `:PlugInstall`, restart Vim |
 | Wrong colors | use a true color terminal or remove `set termguicolors` |
-| `Option` + letter types `å`, `∑` … | enable "Use Option as Meta key" (see Installation), switch to the English layout |
+| `Option` + letter types `å`, `∑` … | enable "Use Option as Meta key" (see Installation) |
 | Saving doesn't format Go | `go install golang.org/x/tools/cmd/goimports@latest` |
 | `Ctrl` + Russian letter doesn't work | use the Latin key (`C-p`, `C-j`, `C-k`, `C-d`, `C-u`, `C-\`) |
 | Text search doesn't work | `brew install ripgrep` |
