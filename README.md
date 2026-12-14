@@ -66,7 +66,7 @@ Plugins that don't depend on the Go version are pinned to commits in `.vimrc`, v
 | gopls | `go install golang.org/x/tools/gopls@latest` |
 | LSP client and completion | `:PlugUpdate` (pinned plugins stay on their commits) |
 | A pinned plugin | change or remove its `'commit'` in `.vimrc`, then `:PlugUpdate` |
-| The config | `cd ~/vim-for-go && git pull`, then `:PlugInstall` |
+| The config | `cd ~/vim-for-go && git pull`, then `:PlugUpdate` (`:PlugInstall` leaves installed plugins on their old commits) |
 
 Don't run `:PlugUpgrade`: it moves vim-plug off the pinned version.
 

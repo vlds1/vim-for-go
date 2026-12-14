@@ -30,7 +30,7 @@ Plug 'voldikss/vim-floaterm', { 'commit': 'a5eceb4b74284853c9ca6845e83cd81b7c441
 Plug 'wfxr/minimap.vim', { 'commit': '28c530f8e0929b73ef27c86f705ff8bcfcec97d8' }
 Plug 'moll/vim-bbye', { 'commit': '25ef93ac5a87526111f43e5110675032dbcacf56' }
 Plug 'sbdchd/neoformat', { 'commit': '9d95e5ca3ab263363758d5b1d7a174a30556ab2d' }
-Plug 'vlds1/vim-terminal-tabs', { 'commit': '933c48afa0b7646e8f5f775aaaddb066a8f373e3' }
+Plug 'vlds1/vim-terminal-tabs', { 'commit': 'd9ab7124bd5c8a114e84037d80accb2829079980' }
 call plug#end()
 
 packadd! comment
@@ -43,6 +43,9 @@ set langmap=ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯЖХЪ;ABCDEFGHI
 " Without this, langmap is applied to the output of mappings and breaks them
 set nolangremap
 set hidden autoread
+" Ask instead of refusing when unsaved changes are in the way: an empty buffer left by <Leader>x
+" that got a stray change (p, .) would otherwise stop files from the tree opening in its window
+set confirm
 set incsearch hlsearch ignorecase smartcase
 set backspace=indent,eol,start
 set laststatus=2
@@ -175,6 +178,12 @@ nnoremap <silent> <Leader>] :FernDo 5wincmd > -drawer -stay<CR>
 nnoremap <silent> <Leader>ъ :FernDo 5wincmd > -drawer -stay<CR>
 nnoremap <silent> <Leader>[ :FernDo 5wincmd <lt> -drawer -stay<CR>
 nnoremap <silent> <Leader>х :FernDo 5wincmd <lt> -drawer -stay<CR>
+" The tree follows the current file; a file outside the project leaves it as it is
+augroup fern_follow
+  autocmd!
+  autocmd BufEnter * if &buftype ==# '' && stridx(expand('%:p'), getcwd() . '/') == 0
+        \ | silent! execute 'FernDo -drawer -stay FernReveal' fnameescape(expand('%:p')) | endif
+augroup END
 nnoremap <silent> <Leader>gs :Git<CR>
 nnoremap <silent> <Leader>пы :Git<CR>
 
@@ -201,6 +210,11 @@ nnoremap <silent> <Leader>ар :Helptags<CR>
 
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#buffer_idx_mode = 1
+" gruvbox paints the empty part of the buffer line like the code; make it a bar, like the status line
+augroup airline_tabfill
+  autocmd!
+  autocmd User AirlineAfterTheme highlight airline_tabfill guibg=#3c3836 ctermbg=237
+augroup END
 nnoremap <silent> <Leader>l <Cmd>call <SID>FocusCodeWindow()<CR>:bnext<CR>
 nnoremap <silent> <Leader>д <Cmd>call <SID>FocusCodeWindow()<CR>:bnext<CR>
 nnoremap <silent> <Leader>h <Cmd>call <SID>FocusCodeWindow()<CR>:bprevious<CR>
