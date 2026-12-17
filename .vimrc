@@ -298,7 +298,7 @@ xmap <Leader>sw <Plug>CtrlSFVwordExec
 nnoremap <Leader>sp :CtrlSF <C-R><C-W> %<CR>
 
 let g:floaterm_wintype = 'split'
-let g:floaterm_height = 0.8
+let g:floaterm_height = 0.95
 highlight Terminal guifg=#ebdbb2 guibg=#1d2021 ctermfg=223 ctermbg=234
 tnoremap <C-n> <C-\><C-n>
 " Without this, :q refuses to quit while a background terminal is running (E947); this ends them on exit, like nvim
@@ -344,6 +344,8 @@ nmap пш gi
 nmap <Leader>сф <Leader>ca
 nmap хв [d
 nmap ъв ]d
+nmap Л K
+nmap Д L
 nnoremap <silent> <C-d> <C-d>zz
 nnoremap <silent> <C-в> <C-d>zz
 nnoremap <silent> <C-u> <C-u>zz
