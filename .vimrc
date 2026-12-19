@@ -30,7 +30,7 @@ Plug 'voldikss/vim-floaterm', { 'commit': 'a5eceb4b74284853c9ca6845e83cd81b7c441
 Plug 'wfxr/minimap.vim', { 'commit': '28c530f8e0929b73ef27c86f705ff8bcfcec97d8' }
 Plug 'moll/vim-bbye', { 'commit': '25ef93ac5a87526111f43e5110675032dbcacf56' }
 Plug 'sbdchd/neoformat', { 'commit': '9d95e5ca3ab263363758d5b1d7a174a30556ab2d' }
-Plug 'vlds1/vim-terminal-tabs', { 'commit': 'd9ab7124bd5c8a114e84037d80accb2829079980' }
+Plug 'vlds1/vim-terminal-tabs', { 'commit': '41ed50547e0280af9388837b74ab26f35ef59ad5' }
 call plug#end()
 
 packadd! comment
@@ -323,6 +323,7 @@ let g:terminal_tabs_mappings = {
       \ 'next': ['<Leader>tl', '<Leader>ед'],
       \ 'prev': ['<Leader>th', '<Leader>ер'],
       \ 'rename': ['<Leader>tr', '<Leader>ек'],
+      \ 'tabs': ['<Leader>tt', '<Leader>ее'],
       \ }
 let g:terminal_tabs_terminal_mappings = {
       \ 'toggle': ['<C-\>', '<C-ё>'],

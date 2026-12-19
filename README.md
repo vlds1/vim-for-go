@@ -238,6 +238,7 @@ Terminals open in tabs, listed in the terminal's status line ([vim-terminal-tabs
 | `<leader>tx`, in the terminal `Option+x` | close the tab |
 | `<leader>tl` / `<leader>th`, in the terminal `Option+l` / `Option+h` | next / previous tab |
 | `<leader>tr`, in the terminal `Option+r` | rename the tab |
+| `<leader>tt` | turn the tabs off (one terminal, as without tabs) or back on |
 | `C-n` | normal mode in the terminal, `i` back to typing |
 | `C-w .` | send `Ctrl-w` to the shell |
 
