@@ -177,10 +177,12 @@ In results: `Enter` opens, `p` previews, `C-j` / `C-k` next / previous match, `q
 
 ### Git
 
+The signs left of the line numbers show changes since the last commit: staged lines keep their sign until the commit.
+
 | Keys / command | Action |
 |---|---|
 | `<leader>ghp` | preview the hunk under the cursor |
-| `<leader>ghu` | revert the hunk |
+| `<leader>ghu` | revert the hunk to the last commit |
 | `:GitGutterNextHunk` / `:GitGutterPrevHunk` | next / previous hunk |
 | `:GitGutterStageHunk` | stage the hunk |
 | `:InlineBlameToggle` | toggle the blame of the cursor line |

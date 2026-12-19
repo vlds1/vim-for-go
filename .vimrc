@@ -262,6 +262,8 @@ nmap <Leader>9 <Cmd>call <SID>FocusCodeWindow()<CR><Plug>AirlineSelectTab9
 
 let g:gitgutter_map_keys = 0
 let g:gitgutter_preview_win_floating = 1
+" Signs show changes since the last commit, so staged lines keep them until the commit
+let g:gitgutter_diff_base = 'HEAD'
 nmap <Leader>ghp <Plug>(GitGutterPreviewHunk)
 nmap <Leader>прз <Plug>(GitGutterPreviewHunk)
 nmap <Leader>ghu <Plug>(GitGutterUndoHunk)
