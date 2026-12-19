@@ -222,7 +222,9 @@ Git badges (`git status -s` format: left is staged, right is unstaged):
 | `[ D]` / `[D ]` | deleted: unstaged / staged |
 | `[R ]` | renamed |
 | `[UU]` | conflict |
-| `[ -]` / `[- ]` / `[--]` on a folder | contains unstaged / staged / both changes |
+| `[ ●]` / `[● ]` / `[●●]` on a folder | contains unstaged / staged / both changes |
+
+The colors follow VS Code: changes yellow, untracked green, ignored grey, conflicts red. The badges update when a file is saved and when you come back to Vim from another app.
 
 ### Terminal
 

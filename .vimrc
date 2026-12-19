@@ -132,6 +132,18 @@ inoremap <expr> <CR> pumvisible() ? "\<Plug>(vimcomplete-skip)\<C-y>" : "\<C-g>u
 imap <C-a> <Plug>(vimcomplete-do-complete)
 
 let g:fern#default_hidden = 1
+let g:fern_git_status#indexed_character = '●'
+let g:fern_git_status#stained_character = '●'
+highlight FernGitStatusIndex     guifg=#E2C08D ctermfg=180
+highlight FernGitStatusWorktree  guifg=#E2C08D ctermfg=180
+highlight FernGitStatusUntracked guifg=#73C991 ctermfg=78
+highlight FernGitStatusIgnored   guifg=#8C8C8C ctermfg=245
+highlight FernGitStatusUnmerged  guifg=#E4676B ctermfg=167
+" fern-git-status refreshes only when the tree is redrawn; redraw it after saving and on returning to Vim
+augroup fern_git_refresh
+  autocmd!
+  autocmd BufWritePost,FocusGained * call map(filter(tabpagebuflist(), 'getbufvar(v:val, "&filetype") ==# "fern"'), 'fern#helper#new(v:val).async.redraw()')
+augroup END
 let g:fern#renderer#default#leaf_symbol = '  '
 let g:fern#renderer#default#collapsed_symbol = '> '
 let g:fern#renderer#default#expanded_symbol = 'v '
