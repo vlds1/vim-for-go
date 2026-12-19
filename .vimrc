@@ -51,6 +51,10 @@ set backspace=indent,eol,start
 set laststatus=2
 set wildmenu wildoptions=pum
 set ttimeout ttimeoutlen=50
+" Cursor: a bar in Insert mode, an underline in Replace mode, a block elsewhere
+let &t_SI = "\e[6 q"
+let &t_SR = "\e[4 q"
+let &t_EI = "\e[2 q"
 set number signcolumn=yes
 set expandtab smartindent autoindent tabstop=4 shiftwidth=4
 set mouse=
