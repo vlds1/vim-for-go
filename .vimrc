@@ -11,8 +11,7 @@ Plug 'girishji/autosuggest.vim', { 'commit': 'cef62ad9e29a0516aa3933e3c896c9f9c6
 Plug 'junegunn/fzf', { 'commit': '75bf7e10a37a1083bad048e520b61214652773a8', 'do': { -> fzf#install() } }
 Plug 'junegunn/fzf.vim', { 'commit': 'fe5f1fd45418c1a4d905f44a59357008058cc789' }
 Plug 'lambdalisue/fern.vim', { 'commit': 'eaf8395c355bbc1e09d273b59affc92ede28dadd' }
-" git status in the tree with VS Code colors; this plugin lives in this repository
-Plug '~/vim-for-go/plugins/fern-git-colors'
+Plug 'vlds1/fern-git-colors', { 'commit': '004d8ade1fc86cf8b3abfe99874863d18ebb2618' }
 Plug 'lambdalisue/fern-hijack.vim', { 'commit': 'f65524899231b15528066744e714fb344abf0892' }
 Plug 'vim-airline/vim-airline', { 'commit': '059052c8ed4252e90398271c831a9aafd35a84c9' }
 Plug 'airblade/vim-gitgutter', { 'commit': '90b75207bd9b55d8ac4af15f72b4e935462014d0' }

@@ -211,17 +211,17 @@ Opening a file keeps the tree open; `<leader>H` jumps back into it. The width is
 | `q` | close |
 | `?` | help |
 
-Git badges (`git status -s` format: left is staged, right is unstaged):
+Git badges (`git status -s` format with the letters of VS Code: left is staged, right is unstaged):
 
 | Badge | Meaning |
 |---|---|
-| `[??]` | untracked |
-| `[!!]` | ignored |
+| `[ U]` | untracked (new, not added yet) |
+| grey name, no badge / `[!!]` on a folder | ignored |
 | `[ M]` / `[M ]` / `[MM]` | modified: unstaged / staged / both |
 | `[A ]` | added |
 | `[ D]` / `[D ]` | deleted: unstaged / staged |
 | `[R ]` | renamed |
-| `[UU]` | conflict |
+| `[ !]` | conflict |
 | `[ ●]` / `[● ]` / `[●●]` on a folder | contains unstaged / staged / both changes |
 
 The badge and the name take the color of the change, as the git signs beside the code: changed aqua, added and untracked green, deleted red, renamed blue, conflicts purple, ignored grey; a folder takes the color of the most important change inside it, as in VS Code. The badges update when a file is saved and when you come back to Vim from another app.
@@ -277,7 +277,7 @@ Quitting Vim closes background terminals.
 [vimcomplete](https://github.com/girishji/vimcomplete),
 [autosuggest.vim](https://github.com/girishji/autosuggest.vim),
 [fzf](https://github.com/junegunn/fzf) + [fzf.vim](https://github.com/junegunn/fzf.vim),
-[fern.vim](https://github.com/lambdalisue/fern.vim) + [fern-git-colors](plugins/fern-git-colors) (in this repository) + [fern-hijack](https://github.com/lambdalisue/fern-hijack.vim),
+[fern.vim](https://github.com/lambdalisue/fern.vim) + [fern-git-colors](https://github.com/vlds1/fern-git-colors) + [fern-hijack](https://github.com/lambdalisue/fern-hijack.vim),
 [vim-airline](https://github.com/vim-airline/vim-airline),
 [vim-gitgutter](https://github.com/airblade/vim-gitgutter),
 [vim-inline-blame](https://github.com/vlds1/vim-inline-blame),
